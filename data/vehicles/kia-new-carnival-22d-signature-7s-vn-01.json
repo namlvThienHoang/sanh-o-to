@@ -5,7 +5,7 @@
   "model": "Carnival",
   "version": "2.2D Signature 7S",
   "group": "mpv",
-  "configuration": "New Carnival diesel 7 chỗ, cấu hình tiêu chuẩn của phiên bản Signature.",
+  "configuration": "New Carnival diesel 7 chỗ, cấu hình tiêu chuẩn của phiên bản Signature có cửa hông trượt điện.",
   "identitySourceIds": [
     "listing",
     "specs",
@@ -27,14 +27,14 @@
     ]
   },
   "price": {
-    "status": "conflict",
+    "status": "verified",
     "currency": "VND",
+    "min": 1569000000,
+    "max": 1569000000,
     "sourceIds": [
-      "listing",
-      "thaco",
-      "booking"
+      "thaco"
     ],
-    "note": "Giá niêm yết 1.569.000.000 VND trên THACO AUTO trùng với bảng giá Kia cho xe sản xuất năm 2026. Trang đặt xe Kia ghi giá bán 1.409.000.000 VND cho Signature 7 ghế và chưa rõ phạm vi áp dụng."
+    "note": "Giá niêm yết theo mục đối chiếu phiên bản của THACO AUTO, gồm cấu hình Signature 7 ghế tiêu chuẩn."
   },
   "specifications": {
     "powertrain": {
@@ -91,16 +91,51 @@
         "thaco"
       ],
       "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 440,
+      "sourceIds": [
+        "thaco"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "Tự động 8 cấp",
+      "sourceIds": [
+        "thaco"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu trước",
+      "sourceIds": [
+        "thaco"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "5.155 × 2.010 × 1.775 mm",
+      "sourceIds": [
+        "thaco"
+      ]
     }
   },
   "image": {
-    "asset": null,
-    "rightsStatus": "unverified",
+    "asset": {
+      "url": "/images/vehicles/kia-new-carnival-22d-signature-7s-vn-01.webp",
+      "thumbnail": "/images/vehicles/kia-new-carnival-22d-signature-7s-vn-01-480.webp",
+      "alt": "Kia Carnival 2.2D Signature 7S nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
     "sourceIds": [
-      "thaco",
-      "brochure"
+      "listing"
     ],
-    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
   },
   "sources": {
     "listing": {
@@ -137,13 +172,13 @@
   "issues": [
     {
       "field": "price",
-      "status": "pending",
+      "status": "resolved",
       "sourceIds": [
         "listing",
         "thaco",
         "booking"
       ],
-      "note": "Xác nhận trang đặt xe 1.409.000.000 VND áp dụng cho kỳ, lô xe hoặc chương trình nào.",
+      "note": "Dùng mức được THACO AUTO ghi rõ là giá niêm yết của đúng cấu hình. Giữ mức từng thấy trên trang đặt xe Kia để tra cứu lịch sử.",
       "observedValues": [
         {
           "value": 1569000000,

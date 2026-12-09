@@ -5,12 +5,22 @@ import { ToggleVehicle } from "./selection";
 
 export const choiceOf = (car: Vehicle) => ({ id: car.id, label: nameOf(car) + " " + car.version });
 
-export function Photo({ car, priority = false }: { car: Pick<CoverVehicle, "image" | "group" | "model">; priority?: boolean }) {
+export function Photo({ car, priority = false, thumbnail = false }: {
+  car: Pick<CoverVehicle, "image" | "group" | "model">; priority?: boolean; thumbnail?: boolean;
+}) {
   if (!car.image) return <div className={`vehicle-photo photo-empty tone-${car.group}`}>
     <span className="specimen" aria-hidden="true">{car.model}</span>
     <span className="photo-status">Chưa có ảnh</span>
   </div>;
-  return <img className="vehicle-photo" src={car.image.url} width="1200" height="800" fetchPriority={priority ? "high" : "auto"} loading={priority ? "eager" : "lazy"} alt={car.image.alt}/>;
+  const { image } = car;
+  return <>
+    <img className={image.kind === "ai" ? "vehicle-photo photo-ai" : "vehicle-photo"} src={image.url}
+      srcSet={thumbnail && image.thumbnail && image.width ? `${image.thumbnail} 480w, ${image.url} ${image.width}w` : undefined}
+      sizes={thumbnail && image.thumbnail ? "(max-width: 680px) 95vw, (max-width: 1050px) 48vw, 400px" : undefined}
+      width={image.width ?? 1200} height={image.height ?? 800}
+      fetchPriority={priority ? "high" : "auto"} loading={priority ? "eager" : "lazy"} alt={image.alt}/>
+    {image.kind === "ai" && <span className="photo-ai-label">Ảnh minh họa AI</span>}
+  </>;
 }
 export function Search({ value = "", group }: { value?: string; group?: string }) {
   return <form className="search" action="/danh-muc" role="search">
@@ -23,7 +33,7 @@ export function Search({ value = "", group }: { value?: string; group?: string }
 export function VehicleCard({ car, select = false }: { car: Vehicle; select?: boolean }) {
   return <article className="vehicle-card">
     <Link className="card-link" href={detailUrl(car)}>
-      <div className="card-photo"><Photo car={car}/><span className="photo-tag">{groups[car.group]}</span></div>
+      <div className="card-photo"><Photo car={car} thumbnail/><span className="photo-tag">{groups[car.group]}</span></div>
       <div className="card-info">
         <div className="card-meta"><span>{car.make}</span>{car.modelYear.status === "verified" && <><i/> Đời {car.modelYear.value}</>}</div>
         <div className="card-title"><h3>{nameOf(car)}</h3><Icon name="up"/></div>

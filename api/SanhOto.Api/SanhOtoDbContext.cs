@@ -12,7 +12,7 @@ sealed class SanhOtoDbContext(DbContextOptions<SanhOtoDbContext> options) : DbCo
         {
             table.HasCheckConstraint("ck_vehicles_id", "id ~ '^[a-z0-9]+(-[a-z0-9]+)*$'");
             table.HasCheckConstraint("ck_vehicles_document_id", "(document->>'id' = id) IS TRUE");
-            table.HasCheckConstraint("ck_vehicles_group", "vehicle_group IN ('sedan', 'suv', 'mpv')");
+            table.HasCheckConstraint("ck_vehicles_group", "vehicle_group IN ('sedan', 'suv', 'mpv', 'hatchback', 'pickup')");
         });
         vehicle.HasKey(row => row.Id);
         vehicle.Property(row => row.Id).HasColumnName("id").UseCollation("C").ValueGeneratedNever();

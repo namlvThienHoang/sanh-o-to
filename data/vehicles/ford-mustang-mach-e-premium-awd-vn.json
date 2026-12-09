@@ -1,0 +1,179 @@
+{
+  "id": "ford-mustang-mach-e-premium-awd-vn",
+  "market": "VN",
+  "make": "Ford",
+  "model": "Mustang Mach-E",
+  "version": "Premium AWD",
+  "group": "suv",
+  "configuration": "Crossover thuần điện hai mô-tơ, dẫn động AWD, hỗ trợ sạc nhanh qua cổng CCS2.",
+  "identitySourceIds": [
+    "identity",
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "identity"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 1699000000,
+    "max": 1699000000,
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết theo nguồn của hãng."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "electric",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 290.4,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW"
+    },
+    "displacement": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "battery": {
+      "status": "verified",
+      "value": 88,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kWh",
+      "basis": "usable",
+      "note": "Dung lượng khả dụng dùng số 88 kWh từ brochure và trang tổng quan."
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2984,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 676,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm"
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "AWD",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.728 × 1.881 × 1.627 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "range": {
+      "status": "verified",
+      "value": 550,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "km",
+      "cycle": "WLTP"
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/ford-mustang-mach-e-premium-awd-vn.webp",
+      "thumbnail": "/images/vehicles/ford-mustang-mach-e-premium-awd-vn-480.webp",
+      "alt": "Ford Mustang Mach-E Premium AWD nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "identity"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Ford Việt Nam",
+      "url": "https://www.ford.com.vn/content/dam/Ford/vn/nameplate/mustang-mach-e/brochure/tc-mustang-brochure-vn-a4-online-rgb-rv9.pdf#page=8",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Mustang Mach-E Premium AWD."
+    },
+    "price": {
+      "publisher": "Ford Việt Nam",
+      "url": "https://www.ford.com.vn/shopping/price-list/",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của Mustang Mach-E Premium AWD."
+    },
+    "identity": {
+      "publisher": "Ford Việt Nam",
+      "url": "https://www.ford.com.vn/electric/ford-mustang-mach-e/",
+      "checkedOn": "2026-12-09",
+      "scope": "Trang giới thiệu cấu hình Mustang Mach-E Premium AWD tại Việt Nam."
+    },
+    "variant": {
+      "publisher": "Ford Việt Nam",
+      "url": "https://www.ford.com.vn/showroom/electric/ford-mustang-mach-e/models/premium-awd/",
+      "scope": "Trang bản Premium AWD ghi 87 kWh, không ghi cơ sở đo; brochure và trang tổng quan ghi 88 kWh khả dụng.",
+      "checkedOn": "2026-12-09"
+    }
+  },
+  "issues": [
+    {
+      "field": "specifications.battery",
+      "status": "resolved",
+      "note": "Dùng mức 88 kWh có ghi rõ là dung lượng khả dụng trong brochure và trang tổng quan Ford Việt Nam.",
+      "sourceIds": [
+        "spec",
+        "identity",
+        "variant"
+      ],
+      "observedValues": [
+        {
+          "value": 88,
+          "unit": "kWh",
+          "sourceIds": [
+            "spec",
+            "identity"
+          ]
+        },
+        {
+          "value": 87,
+          "unit": "kWh",
+          "sourceIds": [
+            "variant"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "mitsubishi-xforce-luxury-vn",
+  "market": "VN",
+  "make": "Mitsubishi",
+  "model": "Xforce",
+  "version": "New Xforce Luxury",
+  "group": "suv",
+  "configuration": "Crossover 5 chỗ bản Luxury, dùng động cơ xăng 1.5L MIVEC và có khoảng sáng gầm 222 mm.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 665000000,
+    "max": 665000000,
+    "currency": "VND",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Giá niêm yết theo nguồn của hãng."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 77.2,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW",
+      "original": {
+        "value": 105,
+        "unit": "PS"
+      },
+      "approximate": true
+    },
+    "displacement": {
+      "status": "unknown",
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2650,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 141,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "CVT",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu trước",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.390 × 1.810 × 1.660 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/mitsubishi-xforce-luxury-vn.webp",
+      "thumbnail": "/images/vehicles/mitsubishi-xforce-luxury-vn-480.webp",
+      "alt": "Mitsubishi Xforce New Xforce Luxury nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Mitsubishi Motors Việt Nam",
+      "url": "https://www.mitsubishi-motors.com.vn/xforce",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Xforce New Xforce Luxury."
+    }
+  },
+  "issues": []
+}

@@ -1,0 +1,146 @@
+{
+  "id": "hyundai-grand-i10-hatchback-12-at-vn",
+  "market": "VN",
+  "make": "Hyundai",
+  "model": "Grand i10",
+  "version": "Hatchback 1.2 AT",
+  "group": "hatchback",
+  "configuration": "Hatchback 5 chỗ dùng động cơ Kappa 1.2 MPI và hộp số tự động 4 cấp.",
+  "identitySourceIds": [
+    "identity",
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "identity"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "currency": "VND",
+    "min": 435000000,
+    "max": 435000000,
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá bán lẻ khuyến nghị công bố ngày 14/06/2024. Chưa xác minh bảng giá mới hơn cho đúng phiên bản."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 61,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW",
+      "original": {
+        "value": 83,
+        "unit": "PS"
+      },
+      "approximate": true
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1197,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "identity"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2450,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 114,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "Tự động 4 cấp",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu trước",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "3.815 × 1.680 × 1.520 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/hyundai-grand-i10-hatchback-12-at-vn.webp",
+      "thumbnail": "/images/vehicles/hyundai-grand-i10-hatchback-12-at-vn-480.webp",
+      "alt": "Hyundai Grand i10 Hatchback 1.2 AT nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "identity"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Hyundai Thành Công Việt Nam",
+      "url": "https://shop-admin.hyundai.thanhcong.vn/assets/images/uploaded/hinh/Catalogue%20Grand%20i10%20Hatchback%20_compressed.pdf?_t=1719217264#page=5",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Grand i10 Hatchback 1.2 AT."
+    },
+    "identity": {
+      "publisher": "Hyundai Thành Công Việt Nam",
+      "url": "https://hyundai.thanhcong.vn/new-grand-i10?attr=thong-so",
+      "checkedOn": "2026-12-09",
+      "scope": "Trang giới thiệu cấu hình Grand i10 Hatchback 1.2 AT tại Việt Nam."
+    },
+    "price": {
+      "publisher": "Tập đoàn Thành Công",
+      "url": "https://thanhcong.vn/tin-tuc/new-grand-i10-chinh-thuc-ra-mat-thi-truong-viet-nam.html",
+      "checkedOn": "2026-12-09",
+      "scope": "Giá bán lẻ khuyến nghị công bố khi ra mắt ngày 14/06/2024, đúng bản hatchback 1.2AT."
+    }
+  },
+  "issues": []
+}

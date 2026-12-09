@@ -5,7 +5,7 @@
   "model": "Xpander",
   "version": "AT Premium",
   "group": "mpv",
-  "configuration": "New Xpander AT Premium MY27, giá bán lẻ 662 triệu đồng, có tùy chọn camera 360° trên trang sản phẩm.",
+  "configuration": "MPV 7 chỗ bản AT Premium MY27, dùng động cơ 1.5L MIVEC và hộp số tự động 4 cấp.",
   "identitySourceIds": [
     "priceList",
     "product"
@@ -88,15 +88,51 @@
         "product"
       ],
       "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 141,
+      "sourceIds": [
+        "product"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "Tự động 4 cấp",
+      "sourceIds": [
+        "product"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu trước",
+      "sourceIds": [
+        "product"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.595 × 1.750 × 1.750 mm",
+      "sourceIds": [
+        "product"
+      ]
     }
   },
   "image": {
-    "asset": null,
-    "rightsStatus": "unverified",
+    "asset": {
+      "url": "/images/vehicles/mitsubishi-new-xpander-at-premium-my27-vn.webp",
+      "thumbnail": "/images/vehicles/mitsubishi-new-xpander-at-premium-my27-vn-480.webp",
+      "alt": "Mitsubishi Xpander AT Premium nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
     "sourceIds": [
-      "product"
+      "priceList"
     ],
-    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
   },
   "sources": {
     "priceList": {

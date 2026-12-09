@@ -1,0 +1,134 @@
+{
+  "id": "ford-territory-titanium-vn",
+  "market": "VN",
+  "make": "Ford",
+  "model": "Territory",
+  "version": "Titanium 1.5 AT",
+  "group": "suv",
+  "configuration": "SUV 5 chỗ, động cơ EcoBoost tăng áp 1.5L, hộp số tự động 7 cấp và camera 360°.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 819000000,
+    "max": 827000000,
+    "rangeReason": "exterior_color",
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết thay đổi theo màu ngoại thất."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 118,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW"
+    },
+    "displacement": {
+      "status": "unknown",
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2726,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 248,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "Tự động 7 cấp",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Một cầu chủ động (4×2)",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.685 × 1.935 × 1.706 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/ford-territory-titanium-vn.webp",
+      "thumbnail": "/images/vehicles/ford-territory-titanium-vn-480.webp",
+      "alt": "Ford Territory Titanium 1.5 AT nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Ford Việt Nam",
+      "url": "https://www.ford.com.vn/suvs/ford-territory/models/titanium/",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Territory Titanium 1.5 AT."
+    },
+    "price": {
+      "publisher": "Ford Việt Nam",
+      "url": "https://www.ford.com.vn/shopping/price-list/",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của Territory Titanium 1.5 AT."
+    }
+  },
+  "issues": []
+}

@@ -40,7 +40,7 @@ export default async function DetailPage({ params }: Props) {
     <SelectionBar/>
     <section className="detail-specs"><h2>Thông số xe</h2>
       <dl>{specificationRows(car).slice(1).map(spec => <div key={spec.label} id={spec.key}><dt>{spec.label}</dt>
-        <dd>{spec.value} {refs(spec.ids)}</dd></div>)}
+        <dd>{spec.value} {refs(spec.ids)}{spec.note && <small>{spec.note}</small>}</dd></div>)}
         <div><dt>Năm sản xuất</dt><dd>{yearValue(car.productionYear)} {refs(car.productionYear?.sourceIds ?? [])}
           {car.productionYear && <small>{car.productionYear.note || [...new Set(car.productionYear.sourceIds.map(id => car.sources[id].publisher))].join(" · ")}</small>}</dd></div>
       </dl>

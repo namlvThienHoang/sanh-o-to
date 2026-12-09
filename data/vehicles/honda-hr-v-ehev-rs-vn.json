@@ -1,0 +1,131 @@
+{
+  "id": "honda-hr-v-ehev-rs-vn",
+  "market": "VN",
+  "make": "Honda",
+  "model": "HR-V",
+  "version": "e:HEV RS",
+  "group": "suv",
+  "configuration": "Crossover 5 chỗ dùng hệ hybrid 1.5L. Bản RS có chiều dài 4.385 mm.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 835000000,
+    "max": 843000000,
+    "rangeReason": "exterior_color",
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết thay đổi theo màu ngoại thất."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "hybrid",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 96,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW",
+      "note": "Công suất mô-tơ điện."
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1498,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "unknown",
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kWh"
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2610,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 253,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm",
+      "note": "Mô-men của mô-tơ điện."
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "E-CVT",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.385 × 1.790 × 1.590 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/honda-hr-v-ehev-rs-vn.webp",
+      "thumbnail": "/images/vehicles/honda-hr-v-ehev-rs-vn-480.webp",
+      "alt": "Honda HR-V e:HEV RS nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Honda Việt Nam",
+      "url": "https://www.honda.com.vn/o-to/chi-tiet/21",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của HR-V e:HEV RS."
+    },
+    "price": {
+      "publisher": "Honda Việt Nam",
+      "url": "https://www.honda.com.vn/o-to/bang-gia-xe",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của HR-V e:HEV RS."
+    }
+  },
+  "issues": []
+}

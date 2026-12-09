@@ -70,7 +70,7 @@ function validateVehicle(car, file, seenIds) {
   assert.equal(file, `${car.id}.json`, "Tên file phải khớp ID");
   seenIds.add(car.id);
   assert.equal(car.market, "VN");
-  assert(["sedan", "suv", "mpv"].includes(car.group), "Nhóm xe không hợp lệ");
+  assert(["sedan", "suv", "mpv", "hatchback", "pickup"].includes(car.group), "Nhóm xe không hợp lệ");
   for (const key of ["make", "model", "version", "configuration"]) {
     assert(hasText(car[key]), key);
   }
@@ -142,9 +142,11 @@ function validateVehicle(car, file, seenIds) {
   if (car.price.status === "conflict") checkConflict("price");
 
   const specs = car.specifications;
-  checkObject(specs, "specifications", ["powertrain", ...Object.keys(units)]);
+  const extraUnits = { torque: "Nm", range: "km" };
+  const textSpecs = ["transmission", "drivetrain", "dimensions"];
+  checkObject(specs, "specifications", ["powertrain", ...Object.keys(units)], [...Object.keys(extraUnits), ...textSpecs]);
   checkValue(specs.powertrain, "specifications.powertrain", valueStatuses,
-    value => ["gasoline", "diesel", "electric"].includes(value));
+    value => ["gasoline", "diesel", "electric", "hybrid"].includes(value));
   const inapplicable = specs.powertrain.value === "electric" ? "displacement"
     : ["gasoline", "diesel"].includes(specs.powertrain.value) ? "battery" : undefined;
   for (const [field, unit] of Object.entries(units)) {
@@ -167,17 +169,37 @@ function validateVehicle(car, file, seenIds) {
   if (Object.hasOwn(specs.battery, "basis")) {
     assert(["usable", "gross"].includes(specs.battery.basis), "specifications.battery.basis không hợp lệ");
   }
+  for (const [field, unit] of Object.entries(extraUnits)) {
+    if (!Object.hasOwn(specs, field)) continue;
+    const extras = field === "range" ? ["cycle"] : [];
+    checkValue(specs[field], `specifications.${field}`, valueStatuses, positiveNumber, unit, extras);
+    if (Object.hasOwn(specs[field], "cycle")) assert(hasText(specs[field].cycle), "specifications.range.cycle thiếu chuẩn đo");
+  }
+  for (const field of textSpecs) {
+    if (Object.hasOwn(specs, field)) checkValue(specs[field], `specifications.${field}`, valueStatuses, hasText);
+  }
 
   const image = car.image;
   checkObject(image, "image", ["asset", "rightsStatus", "sourceIds", "note"]);
   assert(["verified", "unverified"].includes(image.rightsStatus), "image.rightsStatus không hợp lệ");
   assert(typeof image.note === "string", "image.note phải là chuỗi");
-  checkSources(image.sourceIds, "image", image.rightsStatus === "unverified");
+  const isGenerated = image.asset?.kind === "ai";
+  checkSources(image.sourceIds, "image", image.rightsStatus === "unverified" || isGenerated);
   if (image.asset !== null) {
     assert.equal(image.rightsStatus, "verified", "Ảnh cần có căn cứ sử dụng trước khi thêm vào hồ sơ");
-    checkObject(image.asset, "image.asset", ["url", "alt"]);
+    checkObject(image.asset, "image.asset", ["url", "alt"], ["kind", "width", "height", "thumbnail"]);
     assert((isHttps(image.asset.url) || (hasText(image.asset.url) && /^\/(?![\\/])/.test(image.asset.url)))
       && hasText(image.asset.alt), "image.asset thiếu URL HTTPS, đường dẫn gốc hoặc alt");
+    if (Object.hasOwn(image.asset, "kind")) assert(isGenerated, "image.asset.kind không hợp lệ");
+    if (isGenerated || Object.hasOwn(image.asset, "width") || Object.hasOwn(image.asset, "height")) {
+      assert(positiveInteger(image.asset.width) && positiveInteger(image.asset.height), "image.asset thiếu kích thước hợp lệ");
+    }
+    if (isGenerated) {
+      assert.equal(image.asset.url, `/images/vehicles/${car.id}.webp`, "Đường dẫn ảnh AI phải theo ID");
+    }
+    if (Object.hasOwn(image.asset, "thumbnail")) {
+      assert.equal(image.asset.thumbnail, `/images/vehicles/${car.id}-480.webp`, "Đường dẫn ảnh danh mục phải theo ID");
+    }
   }
 }
 

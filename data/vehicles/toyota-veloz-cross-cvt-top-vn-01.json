@@ -5,7 +5,7 @@
   "model": "Veloz Cross",
   "version": "CVT Top",
   "group": "mpv",
-  "configuration": "Veloz Cross CVT Top 7 chỗ tại Việt Nam.",
+  "configuration": "MPV 7 chỗ bản CVT Top, động cơ xăng 1.5L, dẫn động cầu trước và có camera 360°.",
   "identitySourceIds": [
     "priceList",
     "brochure",
@@ -84,17 +84,51 @@
         "specs"
       ],
       "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 138,
+      "sourceIds": [
+        "specs"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "CVT",
+      "sourceIds": [
+        "specs"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu trước",
+      "sourceIds": [
+        "specs"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.475 × 1.750 × 1.700 mm",
+      "sourceIds": [
+        "specs"
+      ]
     }
   },
   "image": {
-    "asset": null,
-    "rightsStatus": "unverified",
+    "asset": {
+      "url": "/images/vehicles/toyota-veloz-cross-cvt-top-vn-01.webp",
+      "thumbnail": "/images/vehicles/toyota-veloz-cross-cvt-top-vn-01-480.webp",
+      "alt": "Toyota Veloz Cross CVT Top nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
     "sourceIds": [
-      "priceList",
-      "brochure",
-      "specs"
+      "priceList"
     ],
-    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
   },
   "sources": {
     "priceList": {

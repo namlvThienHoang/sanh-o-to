@@ -1,0 +1,135 @@
+{
+  "id": "honda-cr-v-l-awd-vn",
+  "market": "VN",
+  "make": "Honda",
+  "model": "CR-V",
+  "version": "L AWD",
+  "group": "suv",
+  "configuration": "SUV 7 chỗ dùng động cơ xăng 1.5L VTEC Turbo, hộp số CVT và dẫn động bốn bánh.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 1250000000,
+    "max": 1258000000,
+    "rangeReason": "exterior_color",
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết thay đổi theo màu ngoại thất."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 140,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW"
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1498,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 7,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2700,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 240,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "CVT",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "AWD",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.691 × 1.866 × 1.691 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/honda-cr-v-l-awd-vn.webp",
+      "thumbnail": "/images/vehicles/honda-cr-v-l-awd-vn-480.webp",
+      "alt": "Honda CR-V L AWD nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Honda Việt Nam",
+      "url": "https://www.honda.com.vn/o-to/san-pham/honda-crv/index.html",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của CR-V L AWD."
+    },
+    "price": {
+      "publisher": "Honda Việt Nam",
+      "url": "https://www.honda.com.vn/o-to/bang-gia-xe",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của CR-V L AWD."
+    }
+  },
+  "issues": []
+}

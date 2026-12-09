@@ -1,0 +1,134 @@
+{
+  "id": "suzuki-xl7-hybrid-1-tone-vn",
+  "market": "VN",
+  "make": "Suzuki",
+  "model": "XL7",
+  "version": "Hybrid 1 Tone",
+  "group": "mpv",
+  "configuration": "Xe 7 chỗ bản một tông màu, dùng động cơ xăng K15B với bộ khởi động–máy phát tích hợp ISG và hộp số tự động 4 cấp.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 599900000,
+    "max": 599900000,
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết theo nguồn của hãng."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "hybrid",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "unknown",
+      "sourceIds": [
+        "engine"
+      ],
+      "unit": "kW",
+      "note": "Nguồn ghi 104 mã lực cho động cơ xăng nhưng không nêu chuẩn PS hay hp."
+    },
+    "displacement": {
+      "status": "unknown",
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "unknown",
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kWh"
+    },
+    "seats": {
+      "status": "verified",
+      "value": 7,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2740,
+      "sourceIds": [
+        "price"
+      ],
+      "unit": "mm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "Tự động 4 cấp",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.450 × 1.775 × 1.710 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "torque": {
+      "status": "verified",
+      "value": 138,
+      "sourceIds": [
+        "engine"
+      ],
+      "unit": "Nm",
+      "note": "Mô-men của động cơ xăng."
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/suzuki-xl7-hybrid-1-tone-vn.webp",
+      "thumbnail": "/images/vehicles/suzuki-xl7-hybrid-1-tone-vn-480.webp",
+      "alt": "Suzuki XL7 Hybrid 1 Tone nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Việt Nam Suzuki",
+      "url": "https://suzuki.com.vn/cars/xl7-hybrid",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của XL7 Hybrid 1 Tone."
+    },
+    "price": {
+      "publisher": "Việt Nam Suzuki",
+      "url": "https://suzuki.com.vn/pages/suzuki-xl7-hybrid-suv-cho-rong-rai-tiet-kiem-hang-dau-cho-gia-dinh-viet",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của XL7 Hybrid 1 Tone."
+    },
+    "engine": {
+      "publisher": "Việt Nam Suzuki",
+      "url": "https://suzuki.com.vn/pages/suzuki-xl7-hybrid-su-lua-chon-hoan-hao-cho-nhu-cau-di-chuyen-trong-do-thi",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông tin động cơ xăng K15B của XL7 Hybrid."
+    }
+  },
+  "issues": []
+}

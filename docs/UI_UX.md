@@ -6,7 +6,7 @@ Thiết kế desktop trước theo phong cách tạp chí ô tô nền sáng, tr
 
 | Màn hình | Thứ tự nội dung |
 | --- | --- |
-| Trang chủ | Ô tìm kiếm và ba nhóm Sedan, SUV/Crossover, MPV ở đầu trang. Ảnh xe đi cùng nội dung khám phá phía dưới. |
+| Trang chủ | Ô tìm kiếm và các nhóm Sedan, SUV/Crossover, MPV, Hatchback, Bán tải ở đầu trang. Ảnh xe đi cùng nội dung khám phá phía dưới. |
 | Danh mục | Tìm kiếm, bộ lọc nhóm xe và trạng thái lựa chọn so sánh đi trước danh sách kết quả. |
 | Chi tiết xe | Tên mẫu, phiên bản, đời xe và ảnh. Theo sau là giá tham khảo, thao tác chọn so sánh, thông số và nguồn. |
 | So sánh | Tên và ảnh của hai xe ở đầu bảng. Mỗi hàng dùng cùng tiêu chí và đơn vị, hai giá trị đặt cạnh nhau. |
@@ -24,6 +24,10 @@ Danh mục và chi tiết cùng hiển thị thanh lựa chọn, tên xe và nú
 Vùng ảnh giữ tỷ lệ của từng màn hình. Hồ sơ thiếu ảnh dùng tên mẫu bằng chữ serif nghiêng trên nền nhạt theo nhóm xe và nhãn “Chưa có ảnh”. Bìa cho phép chuyển qua tám hồ sơ. Trang chi tiết ghi tình trạng quyền ảnh, giá, năm sản xuất và nguồn áp dụng. Các số dẫn nguồn trong hồ sơ đưa tới tài liệu, phạm vi và ngày kiểm tra. Trong bảng so sánh, chọn giá trị có gạch chân để mở đúng trường trong hồ sơ.
 
 Trang gợi ý đặt cấu hình cũ và liên kết đến cấu hình hiện hành trong từng ô A/B. Người dùng mở cặp bằng một lần xác nhận. Nếu hai vị trí dẫn tới cùng hồ sơ, nút xác nhận bị khóa và có đường về danh mục. [Ảnh nghiệm thu Mốc 5](PROJECT_STATUS.md#ảnh-nghiệm-thu-mốc-5).
+
+## Danh mục 30 xe
+
+Ảnh minh họa có nhãn “Ảnh minh họa AI” ở mọi màn hình. Khung ảnh giữ tỷ lệ theo màn hình và đặt toàn bộ ảnh trong vùng nhìn thấy. Danh mục ưu tiên WebP rộng 480 px ở màn hình desktop thông thường. Trang chi tiết dùng ảnh 1200 × 800 px. Thẻ có ảnh tải chậm khi chưa gần vùng nhìn thấy. Xe chưa có ảnh tiếp tục hiện trạng thái ảnh trống.
 
 ## Đề xuất
 

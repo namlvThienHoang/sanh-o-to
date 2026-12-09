@@ -10,7 +10,7 @@ Các trường trong bảng là bắt buộc trong đối tượng tương ứng
 | --- | --- |
 | `VehicleId` | Chuỗi ASCII chữ thường, khớp `^[a-z0-9]+(?:-[a-z0-9]+)*$`. Duy nhất và bất biến. Tra theo ID chính xác sau khi giải mã URL. |
 | `market`, `make`, `model`, `version` | `market` là `VN`. Ba tên còn lại là chuỗi có nội dung, giữ chính tả và dấu của dữ liệu nguồn. |
-| `group` | `sedan`, `suv`, `mpv`. Nhãn UI tương ứng là Sedan, SUV/Crossover, MPV. Dùng phân nhóm của Sảnh Ô tô. |
+| `group` | `sedan`, `suv`, `mpv`, `hatchback`, `pickup`. Nhãn UI tương ứng là Sedan, SUV/Crossover, MPV, Hatchback, Bán tải. Dùng phân nhóm của Sảnh Ô tô. |
 | `configuration` | Chuỗi mô tả cấu hình đã đối chiếu, ví dụ thế hệ, hệ dẫn động hoặc bản nâng cấp. Có trong chi tiết để làm rõ các phiên bản cùng tên. |
 | `sources` | Đối tượng tra cứu theo ID nguồn, phạm vi từng hồ sơ. Mỗi nguồn có `publisher: string`, `url: string` (HTTPS), `checkedOn: string` (ngày ISO `YYYY-MM-DD`), `scope: string` (cấu hình, kỳ, khu vực, đại lý hoặc lô xe theo nguồn). Ngày kiểm tra và kỳ áp dụng là hai thông tin riêng. |
 | `sourceIds`, `identitySourceIds` | Mảng ID nguồn. Mọi ID phải có trong `sources` của cùng hồ sơ trả về. Giá trị `verified`, `conflict` và `not_applicable` cần ít nhất một nguồn. `unknown` giữ các nguồn đã xem nếu có, có thể dùng `[]` khi chưa có nguồn. `identitySourceIds` luôn có ít nhất một nguồn cho hãng, mẫu, phiên bản và cấu hình. |
@@ -131,3 +131,9 @@ Mỗi hàng đối chiếu đủ trường danh mục, chi tiết và sáu thôn
 
 - Đời xe của bảy cấu hình, giá Carnival, dung tích cm³ Xpander MY27 và quyền ảnh của cả tám cấu hình tiếp tục chờ bằng chứng. Quãng đường NEDC của VF 8 chỉ cần phân giải khi đưa tiêu chí này vào sản phẩm.
 - Chốt tên tuyến API, thiết kế lưu trữ PostgreSQL, cơ chế giữ phiên bản bộ nguồn và cách chọn phiên bản đại diện khi có nhiều đời thật của cùng mẫu ở mốc triển khai. Giữ các ràng buộc về định danh, trạng thái và hành vi URL khi chốt các chi tiết đó.
+
+## Mở rộng cho bộ 30 hồ sơ
+
+`powertrain` hỗ trợ thêm `hybrid`. Các trường tùy chọn của `specifications` dùng cùng đối tượng trạng thái và nguồn. `torque` dùng Nm. `range` dùng km cùng `cycle` khi biết chuẩn đo. `transmission`, `drivetrain` và `dimensions` dùng chuỗi hiển thị, với kích thước theo thứ tự dài × rộng × cao. Các trường vắng được giao diện hiển thị theo trạng thái phù hợp.
+
+Ảnh tạo bằng AI có `asset.kind: "ai"`, `width` và `height` bắt buộc, `thumbnail` tùy chọn. WebP nằm ở `/images/vehicles/{id}.webp`, ảnh nhỏ ở `/images/vehicles/{id}-480.webp`. Nguồn tham chiếu trong `image.sourceIds` nếu có dùng để tra ngoại thất, còn `image.note` ghi công cụ tạo ảnh. API vẫn nhận và trả các asset chỉ có `url` và `alt`.

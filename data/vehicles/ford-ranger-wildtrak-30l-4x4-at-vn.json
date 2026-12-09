@@ -1,0 +1,142 @@
+{
+  "id": "ford-ranger-wildtrak-30l-4x4-at-vn",
+  "market": "VN",
+  "make": "Ford",
+  "model": "Ranger",
+  "version": "Wildtrak 3.0L 4×4 AT",
+  "group": "pickup",
+  "configuration": "Bán tải cabin kép bản nâng cấp 2026 với động cơ diesel V6 3.0L, cần số điện tử và dẫn động hai cầu.",
+  "identitySourceIds": [
+    "identity",
+    "spec"
+  ],
+  "modelYear": {
+    "status": "verified",
+    "value": 2026,
+    "sourceIds": [
+      "identity"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 1093000000,
+    "max": 1093000000,
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết theo nguồn của hãng."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "diesel",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 183.8,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW"
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 2993,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "identity"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 3270,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 600,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "Tự động 10 cấp điện tử",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "4×4",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "5.346 × 1.918 × 1.884 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/ford-ranger-wildtrak-30l-4x4-at-vn.webp",
+      "thumbnail": "/images/vehicles/ford-ranger-wildtrak-30l-4x4-at-vn-480.webp",
+      "alt": "Ford Ranger Wildtrak 3.0L 4×4 AT nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "identity"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Ford Việt Nam",
+      "url": "https://www.ford.com.vn/content/dam/Ford/vn/nameplate/ranger/overview/brochure/ranger-brochure-wildtrak-8p-15-10-2026.pdf#page=7",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Ranger Wildtrak 3.0L 4×4 AT."
+    },
+    "price": {
+      "publisher": "Ford Việt Nam",
+      "url": "https://www.ford.com.vn/shopping/price-list/",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của Ranger Wildtrak 3.0L 4×4 AT."
+    },
+    "identity": {
+      "publisher": "Ford Việt Nam",
+      "url": "https://www.ford.com.vn/trucks/ford-ranger/",
+      "checkedOn": "2026-12-09",
+      "scope": "Trang giới thiệu cấu hình Ranger Wildtrak 3.0L 4×4 AT tại Việt Nam."
+    }
+  },
+  "issues": []
+}

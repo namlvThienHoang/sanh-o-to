@@ -1,0 +1,138 @@
+{
+  "id": "toyota-camry-25-hev-top-vn",
+  "market": "VN",
+  "make": "Toyota",
+  "model": "Camry",
+  "version": "2.5 HEV TOP",
+  "group": "sedan",
+  "configuration": "Sedan 5 chỗ dùng hệ hybrid 2.5L, hộp số E-CVT và điều hòa tự động ba vùng.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 1460000000,
+    "max": 1472000000,
+    "rangeReason": "exterior_color",
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết thay đổi theo màu ngoại thất."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "hybrid",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 137,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW",
+      "note": "Công suất động cơ xăng."
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 2487,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "unknown",
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kWh"
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "price"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2825,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 221,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm",
+      "note": "Mô-men của động cơ xăng."
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "E-CVT",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu trước",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.915 × 1.840 × 1.445 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/toyota-camry-25-hev-top-vn.webp",
+      "thumbnail": "/images/vehicles/toyota-camry-25-hev-top-vn-480.webp",
+      "alt": "Toyota Camry 2.5 HEV TOP nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/Resources/Images/14001225791D5CD179F4D30724C24F7A.pdf#page=8",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Camry 2.5 HEV TOP."
+    },
+    "price": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/media/2q0p3dpb/bang-gia-05_2026.pdf#page=3",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của Camry 2.5 HEV TOP."
+    }
+  },
+  "issues": []
+}

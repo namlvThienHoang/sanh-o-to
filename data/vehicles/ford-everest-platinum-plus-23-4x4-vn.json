@@ -1,0 +1,143 @@
+{
+  "id": "ford-everest-platinum-plus-23-4x4-vn",
+  "market": "VN",
+  "make": "Ford",
+  "model": "Everest",
+  "version": "Platinum+ 2.3L AT 4×4",
+  "group": "suv",
+  "configuration": "SUV 7 chỗ bản 2026, dùng động cơ xăng EcoBoost 2.3L và có hàng ghế thứ ba gập điện.",
+  "identitySourceIds": [
+    "identity",
+    "spec"
+  ],
+  "modelYear": {
+    "status": "verified",
+    "value": 2026,
+    "sourceIds": [
+      "identity"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 1629000000,
+    "max": 1637000000,
+    "rangeReason": "exterior_color",
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết thay đổi theo màu ngoại thất."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 221,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW"
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 2261,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 7,
+      "sourceIds": [
+        "identity"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2900,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 446,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "Tự động 10 cấp điện tử",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "4×4",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.914 × 1.923 × 1.840 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/ford-everest-platinum-plus-23-4x4-vn.webp",
+      "thumbnail": "/images/vehicles/ford-everest-platinum-plus-23-4x4-vn-480.webp",
+      "alt": "Ford Everest Platinum+ 2.3L AT 4×4 nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "identity"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Ford Việt Nam",
+      "url": "https://www.ford.com.vn/content/dam/Ford/vn/nameplate/everest/brochure/vehicle-brochure/261029-tc-ev-brochure14p-vn-online-new-font-vn.pdf#page=12",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Everest Platinum+ 2.3L AT 4×4."
+    },
+    "price": {
+      "publisher": "Ford Việt Nam",
+      "url": "https://www.ford.com.vn/shopping/price-list/",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của Everest Platinum+ 2.3L AT 4×4."
+    },
+    "identity": {
+      "publisher": "Ford Việt Nam",
+      "url": "https://www.ford.com.vn/suvs/ford-everest/models/platinum-plus/",
+      "checkedOn": "2026-12-09",
+      "scope": "Trang giới thiệu cấu hình Everest Platinum+ 2.3L AT 4×4 tại Việt Nam."
+    }
+  },
+  "issues": []
+}

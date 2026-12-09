@@ -1,0 +1,138 @@
+{
+  "id": "toyota-yaris-cross-hev-vn",
+  "market": "VN",
+  "make": "Toyota",
+  "model": "Yaris Cross",
+  "version": "HEV",
+  "group": "suv",
+  "configuration": "Crossover 5 chỗ dùng hệ truyền động hybrid xăng–điện và có chiều dài cơ sở 2.620 mm.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 728000000,
+    "max": 740000000,
+    "rangeReason": "exterior_color",
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá theo màu của cấu hình trước bản nâng cấp ngoại thất tháng 11/2026."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "hybrid",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 67,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW",
+      "note": "Công suất động cơ xăng."
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1496,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "unknown",
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kWh"
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2620,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 121,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm",
+      "note": "Mô-men của động cơ xăng."
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "CVT",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu trước",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.310 × 1.770 × 1.655 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/toyota-yaris-cross-hev-vn.webp",
+      "thumbnail": "/images/vehicles/toyota-yaris-cross-hev-vn-480.webp",
+      "alt": "Toyota Yaris Cross HEV nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/PDFs/26B7DBEA29828147752C8618B2E8AB6A.pdf#page=8",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Yaris Cross HEV."
+    },
+    "price": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/tin-tuc/thong-tin-bo-tro/gia-xe-toyota-45272",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của Yaris Cross HEV."
+    }
+  },
+  "issues": []
+}

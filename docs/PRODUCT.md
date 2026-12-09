@@ -6,7 +6,7 @@ Website tiếng Việt giúp người xem khám phá và tìm hiểu các mẫu 
 
 | Màn hình | Nội dung và thao tác chính |
 | --- | --- |
-| Trang chủ | Tìm theo hãng hoặc tên mẫu, hoặc chọn nhóm Sedan, SUV/Crossover, MPV để mở danh mục đã lọc. |
+| Trang chủ | Tìm theo hãng hoặc tên mẫu, hoặc chọn nhóm Sedan, SUV/Crossover, MPV, Hatchback hoặc Bán tải để mở danh mục đã lọc. |
 | Danh mục | Tìm kiếm, lọc nhóm xe, mở hồ sơ và chọn xe để so sánh. Hiển thị trạng thái khi không có kết quả. |
 | Chi tiết xe | Xem ảnh, hãng, mẫu, phiên bản, đời xe, thông số, giá tham khảo và nguồn. Có thể thêm hoặc bỏ xe khỏi lựa chọn so sánh. |
 | So sánh | Xem hai hồ sơ theo cùng tiêu chí, mở lại đúng cặp từ URL và quay về chi tiết của từng xe. |

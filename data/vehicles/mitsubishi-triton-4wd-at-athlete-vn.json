@@ -1,0 +1,132 @@
+{
+  "id": "mitsubishi-triton-4wd-at-athlete-vn",
+  "market": "VN",
+  "make": "Mitsubishi",
+  "model": "Triton",
+  "version": "4WD AT Athlete",
+  "group": "pickup",
+  "configuration": "Bán tải cabin kép dùng động cơ diesel 2.4L tăng áp kép và hệ dẫn động Super Select 4WD-II.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 924000000,
+    "max": 924000000,
+    "currency": "VND",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Giá niêm yết theo nguồn của hãng."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "diesel",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 150,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW",
+      "original": {
+        "value": 204,
+        "unit": "PS"
+      },
+      "approximate": true
+    },
+    "displacement": {
+      "status": "unknown",
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 3130,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 470,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "Tự động 6 cấp",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Super Select 4WD-II",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "5.360 × 1.930 × 1.815 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/mitsubishi-triton-4wd-at-athlete-vn.webp",
+      "thumbnail": "/images/vehicles/mitsubishi-triton-4wd-at-athlete-vn-480.webp",
+      "alt": "Mitsubishi Triton 4WD AT Athlete nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Mitsubishi Motors Việt Nam",
+      "url": "https://www.mitsubishi-motors.com.vn/all-new-triton",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Triton 4WD AT Athlete."
+    }
+  },
+  "issues": []
+}

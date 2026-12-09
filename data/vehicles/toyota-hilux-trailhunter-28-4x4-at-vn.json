@@ -1,0 +1,143 @@
+{
+  "id": "toyota-hilux-trailhunter-28-4x4-at-vn",
+  "market": "VN",
+  "make": "Toyota",
+  "model": "Hilux",
+  "version": "Trailhunter 2.8 4×4 AT",
+  "group": "pickup",
+  "configuration": "Bán tải Hilux thế hệ 2026, 5 chỗ, dùng động cơ diesel 2.8L và hộp số tự động 6 cấp.",
+  "identitySourceIds": [
+    "identity",
+    "spec"
+  ],
+  "modelYear": {
+    "status": "verified",
+    "value": 2026,
+    "sourceIds": [
+      "identity"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 903000000,
+    "max": 911000000,
+    "rangeReason": "exterior_color",
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết thay đổi theo màu ngoại thất."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "diesel",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 150,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW"
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 2755,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 3085,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 500,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "Tự động 6 cấp",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "4×4",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "5.320 × 1.855 × 1.815 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/toyota-hilux-trailhunter-28-4x4-at-vn.webp",
+      "thumbnail": "/images/vehicles/toyota-hilux-trailhunter-28-4x4-at-vn-480.webp",
+      "alt": "Toyota Hilux Trailhunter 2.8 4×4 AT nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "identity"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Toyota Bình Dương",
+      "url": "https://binhduong.toyota.com.vn/upload/file/hilux-trailhunter-28-4x4-at-quote-1769672349.pdf#page=8",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Hilux Trailhunter 2.8 4×4 AT."
+    },
+    "price": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/tin-tuc/thong-tin-bo-tro/gia-xe-toyota-hilux-lan-banh-45427",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của Hilux Trailhunter 2.8 4×4 AT."
+    },
+    "identity": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/danh-sach-xe/hilux",
+      "checkedOn": "2026-12-09",
+      "scope": "Trang giới thiệu cấu hình Hilux Trailhunter 2.8 4×4 AT tại Việt Nam."
+    }
+  },
+  "issues": []
+}

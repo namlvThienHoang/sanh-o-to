@@ -1,8 +1,8 @@
 # Sảnh Ô tô
 
-Website tiếng Việt để khám phá và so sánh các mẫu ô tô tại Việt Nam. Bốn màn hình đọc hồ sơ qua Next.js → API .NET → PostgreSQL. Bộ JSON chuẩn có tám cấu hình.
+Website tiếng Việt để khám phá và so sánh các mẫu ô tô tại Việt Nam. Bốn màn hình đọc hồ sơ qua Next.js → API .NET → PostgreSQL. Bộ JSON chuẩn có 30 cấu hình. [Danh sách phiên bản, nguồn và ảnh](docs/CATALOG_30.md).
 
-## Chạy Mốc 5 trên Windows
+## Chạy trên Windows
 
 1. Clone nhánh `main` hoặc mở bản clone hiện có. Mở Docker Desktop ở chế độ Linux containers. Trong PowerShell tại thư mục gốc, làm lần lượt các bước [thiết lập PostgreSQL và API](#thiết-lập-postgresql-và-api-trên-windows), từ kiểm tra dữ liệu đến chạy API.
 2. Từ thư mục gốc trong cửa sổ PowerShell thứ hai, kiểm tra kết nối và khởi động frontend production. Nếu chạy song song, dùng đúng cổng API đã chọn và chọn cổng web còn trống.
@@ -20,7 +20,7 @@ Website tiếng Việt để khám phá và so sánh các mẫu ô tô tại Vi�
 
 `SANHOTO_API_URL` là địa chỉ gốc của API mà tiến trình Next.js sử dụng ở runtime. Mặc định là `http://127.0.0.1:5160`. Có thể đặt `SANHOTO_API_URL=http://127.0.0.1:5160` trong `web/.env.local` rồi khởi động lại Next.js. Chuỗi kết nối PostgreSQL chỉ đặt cho backend.
 
-Mở [trang chủ](http://127.0.0.1:3000/), [danh mục](http://127.0.0.1:3000/danh-muc), [chi tiết Xpander](http://127.0.0.1:3000/xe/mitsubishi-new-xpander-at-premium-my27-vn) và [bảng Xpander và VF 8](http://127.0.0.1:3000/so-sanh?a=mitsubishi-new-xpander-at-premium-my27-vn&b=vinfast-vf8-the-he-moi-comfort-vn-01). Danh mục có tám hồ sơ sau lần nhập đầu. Các URL trên dùng cổng mặc định. Nếu giao diện báo lỗi tải, kiểm tra tiến trình API và `/health/db`, sau đó chọn **Thử lại** trên trang đang mở.
+Mở [trang chủ](http://127.0.0.1:3000/), [danh mục](http://127.0.0.1:3000/danh-muc), [chi tiết Xpander](http://127.0.0.1:3000/xe/mitsubishi-new-xpander-at-premium-my27-vn) và [bảng Xpander và VF 8](http://127.0.0.1:3000/so-sanh?a=mitsubishi-new-xpander-at-premium-my27-vn&b=vinfast-vf8-the-he-moi-comfort-vn-01). Danh mục có 30 hồ sơ sau khi nhập bộ JSON chuẩn. Các URL trên dùng cổng mặc định. Nếu giao diện báo lỗi tải, kiểm tra tiến trình API và `/health/db`, sau đó chọn **Thử lại** trên trang đang mở.
 
 ## Công cụ
 
@@ -87,7 +87,7 @@ dotnet tool run dotnet-ef database update --project api/SanhOto.Api --configurat
 dotnet run --project api/SanhOto.Api -c Release --no-build --no-launch-profile -- import-vehicles
 ```
 
-Lệnh nhập mặc định dùng `data/vehicles`. Có thể truyền thư mục khác ngay sau `import-vehicles`. Lô được kiểm tra đầy đủ trước khi ghi trong một giao dịch. Database rỗng nhận `{"created":8,"updated":0,"unchanged":0}`. Chạy lại cùng bộ nhận `{"created":0,"updated":0,"unchanged":8}`. Khi có lỗi, lệnh trả mã thoát khác 0. Các hồ sơ vắng trong lô được giữ lại.
+Lệnh nhập mặc định dùng `data/vehicles`. Có thể truyền thư mục khác ngay sau `import-vehicles`. Lô được kiểm tra đầy đủ trước khi ghi trong một giao dịch. Database rỗng nhận `{"created":30,"updated":0,"unchanged":0}`. Chạy lại cùng bộ nhận `{"created":0,"updated":0,"unchanged":30}`. Khi có lỗi, lệnh trả mã thoát khác 0. Khi cập nhật từ bộ tám hồ sơ trước, áp dụng migration rồi nhập lại để thêm 22 hồ sơ và cập nhật tám ID đã có. Các hồ sơ vắng trong lô được giữ lại.
 
 ### Chạy và gọi API
 

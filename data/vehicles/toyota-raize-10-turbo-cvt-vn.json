@@ -1,0 +1,139 @@
+{
+  "id": "toyota-raize-10-turbo-cvt-vn",
+  "market": "VN",
+  "make": "Toyota",
+  "model": "Raize",
+  "version": "1.0 Turbo CVT",
+  "group": "suv",
+  "configuration": "Crossover 5 chỗ dùng động cơ xăng 1.0L tăng áp, dài khoảng 4 mét.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 510000000,
+    "max": 510000000,
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết theo nguồn của hãng."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 73.1,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW",
+      "original": {
+        "value": 98,
+        "unit": "hp"
+      },
+      "approximate": true
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 998,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2525,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 140,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "CVT",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu trước",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.030 × 1.710 × 1.605 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/toyota-raize-10-turbo-cvt-vn.webp",
+      "thumbnail": "/images/vehicles/toyota-raize-10-turbo-cvt-vn-480.webp",
+      "alt": "Toyota Raize 1.0 Turbo CVT nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/PDFs/D80F9D8525C051816C53AB67C21F7A17.pdf#page=10",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Raize 1.0 Turbo CVT."
+    },
+    "price": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/raize",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của Raize 1.0 Turbo CVT."
+    }
+  },
+  "issues": []
+}

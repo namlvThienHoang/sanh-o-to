@@ -1,0 +1,133 @@
+{
+  "id": "toyota-wigo-g-vn",
+  "market": "VN",
+  "make": "Toyota",
+  "model": "Wigo",
+  "version": "1.2G D-CVT",
+  "group": "hatchback",
+  "configuration": "Hatchback 5 chỗ cỡ nhỏ dùng động cơ xăng 1.2L và hộp số tự động vô cấp kép.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 405000000,
+    "max": 405000000,
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết theo nguồn của hãng."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 65,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW"
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1198,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2525,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 113,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "D-CVT",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "3.760 × 1.665 × 1.515 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/toyota-wigo-g-vn.webp",
+      "thumbnail": "/images/vehicles/toyota-wigo-g-vn-480.webp",
+      "alt": "Toyota Wigo 1.2G D-CVT nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Toyota Cần Thơ",
+      "url": "https://cantho.toyota.com.vn/mau-xe/wigo",
+      "checkedOn": "2026-12-09",
+      "scope": "Bảng hiện hành ghi phiên bản G dùng động cơ 1.198 cc, hộp số D-CVT và giá niêm yết 405 triệu đồng."
+    },
+    "price": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/wigo",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của Wigo G."
+    },
+    "older": {
+      "publisher": "Toyota An Thành Fukushima",
+      "url": "https://taf.toyota.com.vn/wp-content/uploads/2023/06/TAF_TOYOTA-WIGO.pdf#page=4",
+      "checkedOn": "2026-12-09",
+      "scope": "Brochure cũ có động cơ 998 cc; dùng để phân biệt với bảng của phiên bản 1.2G."
+    }
+  },
+  "issues": []
+}

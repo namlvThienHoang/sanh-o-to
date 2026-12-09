@@ -1,0 +1,138 @@
+{
+  "id": "toyota-corolla-cross-hev-vn",
+  "market": "VN",
+  "make": "Toyota",
+  "model": "Corolla Cross",
+  "version": "1.8 HEV",
+  "group": "suv",
+  "configuration": "SUV 5 chỗ bản 1.8 HEV, dùng hệ truyền động hybrid và hộp số vô cấp điện tử.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 865000000,
+    "max": 873000000,
+    "rangeReason": "exterior_color",
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết thay đổi theo màu ngoại thất."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "hybrid",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 72,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW",
+      "note": "Công suất động cơ xăng."
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1798,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "unknown",
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kWh"
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2640,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 142,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm",
+      "note": "Mô-men của động cơ xăng."
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "E-CVT",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu trước",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.460 × 1.825 × 1.620 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/toyota-corolla-cross-hev-vn.webp",
+      "thumbnail": "/images/vehicles/toyota-corolla-cross-hev-vn-480.webp",
+      "alt": "Toyota Corolla Cross 1.8 HEV nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Toyota An Thành Fukushima",
+      "url": "https://taf.toyota.com.vn/wp-content/uploads/2022/01/toyota-an-thanh-fukushima-catalogue-corolla-cross-2024.pdf#page=6",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Corolla Cross 1.8 HEV."
+    },
+    "price": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/tin-tuc/thong-tin-bo-tro/gia-xe-toyota-45272",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của Corolla Cross 1.8 HEV."
+    }
+  },
+  "issues": []
+}

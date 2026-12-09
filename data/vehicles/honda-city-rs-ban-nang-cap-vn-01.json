@@ -5,7 +5,7 @@
   "model": "City",
   "version": "RS",
   "group": "sedan",
-  "configuration": "City RS bản nâng cấp được Honda xác nhận bằng cấu hình dài 4.594 mm và công bố tháng 10/2026.",
+  "configuration": "City RS bản nâng cấp công bố tháng 10/2026, dùng động cơ xăng 1.5L i-VTEC và hộp số CVT.",
   "identitySourceIds": [
     "product",
     "launch"
@@ -77,16 +77,44 @@
         "product"
       ],
       "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 145,
+      "sourceIds": [
+        "product"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "CVT",
+      "sourceIds": [
+        "product"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.594 × 1.748 × 1.467 mm",
+      "sourceIds": [
+        "product"
+      ]
     }
   },
   "image": {
-    "asset": null,
-    "rightsStatus": "unverified",
+    "asset": {
+      "url": "/images/vehicles/honda-city-rs-ban-nang-cap-vn-01.webp",
+      "thumbnail": "/images/vehicles/honda-city-rs-ban-nang-cap-vn-01-480.webp",
+      "alt": "Honda City RS nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
     "sourceIds": [
-      "product",
-      "launch"
+      "product"
     ],
-    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
   },
   "sources": {
     "product": {

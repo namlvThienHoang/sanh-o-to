@@ -1,0 +1,126 @@
+{
+  "id": "mitsubishi-attrage-cvt-premium-vn",
+  "market": "VN",
+  "make": "Mitsubishi",
+  "model": "Attrage",
+  "version": "CVT Premium",
+  "group": "sedan",
+  "configuration": "Sedan 5 chỗ dùng động cơ 1.2L MIVEC và hộp số tự động vô cấp.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 490000000,
+    "max": 490000000,
+    "currency": "VND",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Giá niêm yết theo nguồn của hãng."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 57.4,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW",
+      "original": {
+        "value": 78,
+        "unit": "PS"
+      },
+      "approximate": true
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1193,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2550,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 100,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "CVT",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.305 × 1.670 × 1.515 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/mitsubishi-attrage-cvt-premium-vn.webp",
+      "thumbnail": "/images/vehicles/mitsubishi-attrage-cvt-premium-vn-480.webp",
+      "alt": "Mitsubishi Attrage CVT Premium nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Mitsubishi Motors Việt Nam",
+      "url": "https://www.mitsubishi-motors.com.vn/attrage",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Attrage CVT Premium."
+    }
+  },
+  "issues": []
+}

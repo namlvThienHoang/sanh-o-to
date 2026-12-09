@@ -1,10 +1,25 @@
 # Trạng thái Sảnh Ô tô
 
+## Danh mục 30 hồ sơ · 09/12/2026
+
+- Giữ tám ID đang dùng và bổ sung 22 cấu hình tại Việt Nam. Danh mục có 6 Sedan, 13 SUV/Crossover, 6 MPV, 2 Hatchback và 3 Bán tải. [Phiên bản, nguồn, trường còn thiếu và prompt](CATALOG_30.md).
+- Validator đạt 30/30. .NET Release build đạt 0 cảnh báo và 0 lỗi. Next.js build production và khởi động thành công. Chạy Next.js và API trên Windows, PostgreSQL trên Docker Desktop.
+- Kiểm thử trên Compose project riêng `sanh-o-to-catalog-local` (cổng DB 55439). Nhập tám JSON gốc trên migration đầu, sau đó áp dụng migration mở rộng nhóm. Lần đầu nhập bộ mới trả `{"created":22,"updated":8,"unchanged":0}`. Lần thứ hai trả `{"created":0,"updated":0,"unchanged":30}`. Nhập lại lô chỉ có Xpander trả một hồ sơ không đổi, danh mục vẫn có đủ 30 ID duy nhất.
+- API danh mục trả 30 hồ sơ và cả 30 phản hồi chi tiết khớp JSON. Bộ lọc từng nhóm đúng số lượng, Mazda kết hợp bộ lọc SUV còn một hồ sơ. Cặp Xpander–VF 8 trả `ready` với Xăng và Điện. Cả 60 URL WebP trả HTTP 200, giải mã được và có đúng kích thước.
+- Chrome 158.0.8127.108 ở 1440 × 900 hiển thị trang chủ, danh mục, chi tiết Xpander và VF 8, và bảng so sánh. Cuộn hết danh mục tải đủ 30 ảnh bản 480 px. Vùng ảnh giữ kích thước qua lúc tải, thân xe nằm trọn trong khung và nhãn AI có mặt trên bốn màn hình. Lọc Bán tải rồi tìm Ford còn một xe. Xpander hiện 662 triệu đồng và dung tích “Chưa có dữ liệu”. VF 8 hiện 480 km (NEDC). Không ghi nhận lỗi JavaScript hoặc tràn ngang trong lượt cuối.
+- Bản kiểm thử local dùng web `127.0.0.1:3008` và API `127.0.0.1:5168`. README hướng dẫn chạy lại theo cổng mặc định nếu các tiến trình kiểm thử đã dừng.
+
+## Tệp bàn giao
+
+- Dữ liệu trong `data/vehicles/` và validator `data/validate-vehicles.mjs`. Ảnh 1200 × 800 và 480 × 320 px trong `web/public/images/vehicles/` theo ID.
+- API cập nhật `SanhOtoDbContext.cs`, `VehicleEndpoints.cs` và migration `ExpandVehicleGroups`, gồm designer và model snapshot.
+- Frontend cập nhật `web/lib/vehicles.ts`, `web/components/vehicle-ui.tsx`, `web/app/globals.css`, trang chi tiết và trang so sánh. Tài liệu cập nhật README, PRODUCT, UI_UX, VEHICLE_DATA, ARCHITECTURE, DATA_CONTRACT, PROJECT_STATUS và bổ sung CATALOG_30.
+
 Cập nhật ngày 09/12/2026.
 
 ## Môi trường local sau khi chuyển sang Compose
 
-Next.js production và API .NET Release chạy trực tiếp trên Windows ở cổng 3000 và 5160. Docker Desktop chạy PostgreSQL 18.7 từ `compose.yaml`, cổng loopback 55436 và volume `sanh-o-to_postgres-data`. Đã migrate và nhập tám JSON chuẩn vào container. Sau khi dừng cụm PostgreSQL Windows cũ, `/health/db` vẫn trả `ok`, API trả tám hồ sơ và danh mục hiển thị đủ tám thẻ. Số đo Mốc 5 bên dưới được ghi trước khi chuyển sang Compose. [Cách chạy local](../README.md#chạy-mốc-5-trên-windows).
+Next.js production và API .NET Release chạy trực tiếp trên Windows ở cổng 3000 và 5160. Docker Desktop chạy PostgreSQL 18.7 từ `compose.yaml`, cổng loopback 55436 và volume `sanh-o-to_postgres-data`. Đã migrate và nhập tám JSON chuẩn vào container. Sau khi dừng cụm PostgreSQL Windows cũ, `/health/db` vẫn trả `ok`, API trả tám hồ sơ và danh mục hiển thị đủ tám thẻ. Số đo Mốc 5 bên dưới được ghi trước khi chuyển sang Compose. [Cách chạy local](../README.md#chạy-trên-windows).
 
 ## Xác minh bản clone sạch và điều tra TTFB
 

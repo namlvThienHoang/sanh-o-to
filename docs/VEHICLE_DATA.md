@@ -1,5 +1,9 @@
 # Dữ liệu xe của Sảnh Ô tô
 
+## Bộ dữ liệu 30 hồ sơ
+
+Xem [danh sách phiên bản, nguồn, trường còn thiếu và prompt ảnh](CATALOG_30.md). Bộ dữ liệu giữ tám ID cũ, bổ sung 22 phiên bản và thêm nhóm Hatchback, Bán tải cùng hệ truyền động Hybrid. Giá ở mỗi hồ sơ là giá niêm yết hoặc giá bán lẻ khuyến nghị theo kỳ ghi trong nguồn. Các thông số hybrid ghi rõ động cơ, mô-tơ hay công suất kết hợp nếu có. Tầm hoạt động điện ghi chu trình của hãng khi có công bố.
+
 ## Đã chốt
 
 - Mỗi hồ sơ đại diện cho một hãng, mẫu, phiên bản và đời xe cụ thể tại Việt Nam. MVP hiển thị một phiên bản đại diện mỗi mẫu.

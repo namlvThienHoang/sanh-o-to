@@ -1,0 +1,144 @@
+{
+  "id": "toyota-innova-cross-20-hev-vn",
+  "market": "VN",
+  "make": "Toyota",
+  "model": "Innova Cross",
+  "version": "2.0 HEV",
+  "group": "mpv",
+  "configuration": "MPV 7 chỗ với hệ truyền động hybrid 2.0L và hộp số vô cấp điện tử.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 960000000,
+    "max": 968000000,
+    "rangeReason": "exterior_color",
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết thay đổi theo màu ngoại thất."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "hybrid",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 112,
+      "unit": "kW",
+      "note": "Công suất động cơ xăng.",
+      "sourceIds": [
+        "dealer"
+      ]
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1987,
+      "sourceIds": [
+        "price"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "unknown",
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kWh"
+    },
+    "seats": {
+      "status": "verified",
+      "value": 7,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2850,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 188,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm",
+      "note": "Mô-men của động cơ xăng."
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "E-CVT",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.755 × 1.850 × 1.790 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu trước",
+      "sourceIds": [
+        "dealer"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/toyota-innova-cross-20-hev-vn.webp",
+      "thumbnail": "/images/vehicles/toyota-innova-cross-20-hev-vn-480.webp",
+      "alt": "Toyota Innova Cross 2.0 HEV nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/tin-tuc/thong-tin-bo-tro/thong-so-xe-toyota-innova-cross-41309",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Innova Cross 2.0 HEV."
+    },
+    "price": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/media/2q0p3dpb/bang-gia-05_2026.pdf#page=3",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của Innova Cross 2.0 HEV."
+    },
+    "dealer": {
+      "publisher": "Toyota An Thành Fukushima",
+      "url": "https://taf.toyota.com.vn/thong-so-ky-thuat-san-pham/thong-so-ky-thuat-toyota-innova-cross-hev/",
+      "scope": "Bảng thông số riêng của bản Innova Cross HEV, cột động cơ xăng và hệ dẫn động.",
+      "checkedOn": "2026-12-09"
+    }
+  },
+  "issues": []
+}

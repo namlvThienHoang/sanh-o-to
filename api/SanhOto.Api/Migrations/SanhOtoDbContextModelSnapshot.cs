@@ -63,7 +63,7 @@ namespace SanhOto.Api.Migrations
                         {
                             t.HasCheckConstraint("ck_vehicles_document_id", "(document->>'id' = id) IS TRUE");
 
-                            t.HasCheckConstraint("ck_vehicles_group", "vehicle_group IN ('sedan', 'suv', 'mpv')");
+                            t.HasCheckConstraint("ck_vehicles_group", "vehicle_group IN ('sedan', 'suv', 'mpv', 'hatchback', 'pickup')");
 
                             t.HasCheckConstraint("ck_vehicles_id", "id ~ '^[a-z0-9]+(-[a-z0-9]+)*$'");
                         });

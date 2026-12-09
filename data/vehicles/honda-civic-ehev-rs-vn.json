@@ -1,0 +1,131 @@
+{
+  "id": "honda-civic-ehev-rs-vn",
+  "market": "VN",
+  "make": "Honda",
+  "model": "Civic",
+  "version": "e:HEV RS",
+  "group": "sedan",
+  "configuration": "Sedan 5 chỗ dùng hệ hybrid 2.0L, công suất kết hợp 149 kW.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 999000000,
+    "max": 1007000000,
+    "rangeReason": "exterior_color",
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết thay đổi theo màu ngoại thất."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "hybrid",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 149,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW",
+      "note": "Công suất kết hợp của hệ hybrid."
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1993,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "unknown",
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kWh"
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2735,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 315,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm",
+      "note": "Mô-men của mô-tơ điện."
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "E-CVT",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.681 × 1.802 × 1.415 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/honda-civic-ehev-rs-vn.webp",
+      "thumbnail": "/images/vehicles/honda-civic-ehev-rs-vn-480.webp",
+      "alt": "Honda Civic e:HEV RS nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "Honda Việt Nam",
+      "url": "https://www.honda.com.vn/o-to/chi-tiet/19",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của Civic e:HEV RS."
+    },
+    "price": {
+      "publisher": "Honda Việt Nam",
+      "url": "https://www.honda.com.vn/o-to/bang-gia-xe",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của Civic e:HEV RS."
+    }
+  },
+  "issues": []
+}

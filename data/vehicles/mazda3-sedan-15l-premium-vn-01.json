@@ -5,7 +5,7 @@
   "model": "Mazda3",
   "version": "1.5L Premium",
   "group": "sedan",
-  "configuration": "Sedan 1.5L Premium trong danh mục Việt Nam.",
+  "configuration": "Sedan Mazda3 1.5L Premium dùng động cơ SkyActiv-G và hộp số tự động 6 cấp.",
   "identitySourceIds": [
     "grades",
     "listing"
@@ -82,16 +82,51 @@
         "listing"
       ],
       "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 146,
+      "sourceIds": [
+        "grades"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "Tự động 6 cấp",
+      "sourceIds": [
+        "grades"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu trước",
+      "sourceIds": [
+        "grades"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.660 × 1.795 × 1.440 mm",
+      "sourceIds": [
+        "grades"
+      ]
     }
   },
   "image": {
-    "asset": null,
-    "rightsStatus": "unverified",
+    "asset": {
+      "url": "/images/vehicles/mazda3-sedan-15l-premium-vn-01.webp",
+      "thumbnail": "/images/vehicles/mazda3-sedan-15l-premium-vn-01-480.webp",
+      "alt": "Mazda3 1.5L Premium nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
     "sourceIds": [
-      "grades",
-      "listing"
+      "grades"
     ],
-    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
   },
   "sources": {
     "grades": {

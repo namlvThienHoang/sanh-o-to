@@ -5,7 +5,7 @@
   "model": "VF 8",
   "version": "Comfort",
   "group": "suv",
-  "configuration": "VF 8 Thế hệ mới, cấu hình Tiêu chuẩn 3 trong bảng MSRP, dẫn động cầu trước.",
+  "configuration": "SUV thuần điện VF 8 Thế hệ mới bản Comfort, cấu hình Tiêu chuẩn 3 trong bảng MSRP. Xe dùng một mô-tơ dẫn động cầu trước.",
   "identitySourceIds": [
     "product",
     "pricePolicy",
@@ -81,16 +81,53 @@
         "product"
       ],
       "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 330,
+      "sourceIds": [
+        "product"
+      ],
+      "unit": "Nm"
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu trước",
+      "sourceIds": [
+        "product"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.701 × 1.872 × 1.670 mm",
+      "sourceIds": [
+        "product"
+      ]
+    },
+    "range": {
+      "status": "verified",
+      "value": 480,
+      "sourceIds": [
+        "product"
+      ],
+      "unit": "km",
+      "cycle": "NEDC"
     }
   },
   "image": {
-    "asset": null,
-    "rightsStatus": "unverified",
+    "asset": {
+      "url": "/images/vehicles/vinfast-vf8-the-he-moi-comfort-vn-01.webp",
+      "thumbnail": "/images/vehicles/vinfast-vf8-the-he-moi-comfort-vn-01-480.webp",
+      "alt": "VinFast VF 8 Comfort nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
     "sourceIds": [
-      "product",
-      "launch"
+      "product"
     ],
-    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
   },
   "sources": {
     "product": {
@@ -149,13 +186,13 @@
       "note": "Trang sản phẩm ghi nhãn kW/hp. Thông cáo xác nhận 170 kW (228 mã lực)."
     },
     {
-      "field": "range",
-      "status": "pending",
+      "field": "specifications.range",
+      "status": "resolved",
       "sourceIds": [
         "product",
         "launch"
       ],
-      "note": "Quãng đường NEDC chênh giữa thông cáo (lên tới 500 km) và trang sản phẩm (480 km). Chờ xác nhận nếu bổ sung chỉ tiêu này."
+      "note": "Dùng 480 km NEDC theo thông số dành cho VF 8 Thế hệ mới Comfort trên trang sản phẩm. Thông cáo ra mắt nêu mức tối đa tới 500 km."
     }
   ]
 }

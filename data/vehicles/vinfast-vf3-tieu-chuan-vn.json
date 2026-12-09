@@ -1,0 +1,143 @@
+{
+  "id": "vinfast-vf3-tieu-chuan-vn",
+  "market": "VN",
+  "make": "VinFast",
+  "model": "VF 3",
+  "version": "Eco · Tiêu chuẩn 2",
+  "group": "suv",
+  "configuration": "Xe điện đô thị 4 chỗ, thân hai cửa bên và chiều dài dưới 3,2 m.",
+  "identitySourceIds": [
+    "spec"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "spec"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "min": 285000000,
+    "max": 285000000,
+    "currency": "VND",
+    "sourceIds": [
+      "price"
+    ],
+    "note": "Giá niêm yết kèm pin cho Eco Tiêu chuẩn 2 theo chính sách từ 02/12/2026."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "electric",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 30,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kW"
+    },
+    "displacement": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "battery": {
+      "status": "verified",
+      "value": 18.64,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "kWh",
+      "basis": "usable"
+    },
+    "seats": {
+      "status": "verified",
+      "value": 4,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2075,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 110,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "Nm"
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "3.190 × 1.679 × 1.652 mm",
+      "sourceIds": [
+        "spec"
+      ]
+    },
+    "range": {
+      "status": "verified",
+      "value": 215,
+      "sourceIds": [
+        "spec"
+      ],
+      "unit": "km",
+      "cycle": "NEDC"
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu sau",
+      "sourceIds": [
+        "brochure"
+      ]
+    }
+  },
+  "image": {
+    "asset": {
+      "url": "/images/vehicles/vinfast-vf3-tieu-chuan-vn.webp",
+      "thumbnail": "/images/vehicles/vinfast-vf3-tieu-chuan-vn-480.webp",
+      "alt": "VinFast VF 3 Eco · Tiêu chuẩn 2 nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
+    "sourceIds": [
+      "spec"
+    ],
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
+  },
+  "sources": {
+    "spec": {
+      "publisher": "VinFast",
+      "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf3",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số thị trường Việt Nam của VF 3 Eco · Tiêu chuẩn 2."
+    },
+    "price": {
+      "publisher": "VinFast",
+      "url": "https://static-cms-prod.vinfastauto.com/20261202_thong-bao-chinh-sach-gia-ban-cac-dong-xe-vinfast-thang-12.2026.pdf#page=1",
+      "checkedOn": "2026-12-09",
+      "scope": "Mục giá niêm yết hoặc giá bán lẻ đề xuất của VF 3 Eco · Tiêu chuẩn 2."
+    },
+    "brochure": {
+      "publisher": "VinFast",
+      "url": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/en_VN/v1756083607514/Document/VF3_Brochure_RGB_T42025.pdf#page=8",
+      "checkedOn": "2026-12-09",
+      "scope": "Brochure cho VF 3 với dẫn động cầu sau và pin LFP khả dụng 18,64 kWh."
+    }
+  },
+  "issues": []
+}

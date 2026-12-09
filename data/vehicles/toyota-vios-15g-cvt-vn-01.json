@@ -5,7 +5,7 @@
   "model": "Vios",
   "version": "1.5G-CVT",
   "group": "sedan",
-  "configuration": "Vios 1.5G-CVT tại Việt Nam.",
+  "configuration": "Sedan 5 chỗ bản Vios 1.5G-CVT với động cơ xăng 1.5L và hộp số vô cấp.",
   "identitySourceIds": [
     "priceList",
     "brochure"
@@ -84,16 +84,44 @@
         "brochure"
       ],
       "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 140,
+      "sourceIds": [
+        "brochure"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "CVT",
+      "sourceIds": [
+        "brochure"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.425 × 1.730 × 1.475 mm",
+      "sourceIds": [
+        "brochure"
+      ]
     }
   },
   "image": {
-    "asset": null,
-    "rightsStatus": "unverified",
+    "asset": {
+      "url": "/images/vehicles/toyota-vios-15g-cvt-vn-01.webp",
+      "thumbnail": "/images/vehicles/toyota-vios-15g-cvt-vn-01-480.webp",
+      "alt": "Toyota Vios 1.5G-CVT nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
     "sourceIds": [
-      "priceList",
-      "brochure"
+      "priceList"
     ],
-    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
   },
   "sources": {
     "priceList": {

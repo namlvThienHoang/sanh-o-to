@@ -66,11 +66,15 @@ export default async function Compare({ searchParams }: { searchParams: Promise<
             <span className="trim">{car.version}</span><Link className="text-link" href={detailUrl(car)}>Xem hồ sơ <Icon name="up" size={14}/></Link></div>
           </th>)}</tr></thead>
         <tbody>{rows[0].map(({ key, label }, index) => <tr key={label}><th scope="row">{label}</th>
-          {cars.map((car, col) => <td key={car.id}>{rows[col][index].ids.length > 0 ?
-            <Link className="value-source" prefetch={false} href={detailUrl(car) + "#" + key}
-              aria-label={`${rows[col][index].value}. Xem nguồn cho ${label.toLowerCase()} của ${nameOf(car)}`}>{rows[col][index].value}</Link> :
-            rows[col][index].value}
-          </td>)}</tr>)}</tbody>
+          {cars.map((car, col) => {
+            const row = rows[col][index];
+            return <td key={car.id}>{row.ids.length > 0 ?
+              <Link className="value-source" prefetch={false} href={detailUrl(car) + "#" + key}
+                aria-label={`${row.value}. Xem nguồn cho ${label.toLowerCase()} của ${nameOf(car)}`}>{row.value}</Link> :
+              row.value}
+              {row.note && <small className="compare-value-note">{row.note}</small>}
+            </td>;
+          })}</tr>)}</tbody>
       </table>
     </div>
     <p className="comparison-note">Chọn giá trị có gạch chân để xem nguồn trong hồ sơ xe.</p>

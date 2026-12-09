@@ -19,7 +19,8 @@ static class VehicleEndpoints
         var query = context.Request.Query;
         var vehicles = db.Vehicles.AsNoTracking();
         var group = query["nhom"];
-        if (group.Count == 1 && group[0] is string groupCode && groupCode is "sedan" or "suv" or "mpv")
+        if (group.Count == 1 && group[0] is string groupCode &&
+            groupCode is "sedan" or "suv" or "mpv" or "hatchback" or "pickup")
             vehicles = vehicles.Where(row => row.Group == groupCode);
 
         var keywords = query["q"];

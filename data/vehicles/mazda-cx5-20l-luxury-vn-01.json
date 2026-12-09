@@ -5,7 +5,7 @@
   "model": "CX-5",
   "version": "2.0L Luxury",
   "group": "suv",
-  "configuration": "CX-5 2.0L Luxury dẫn động cầu trước trong danh mục Việt Nam.",
+  "configuration": "CX-5 2.0L Luxury dùng động cơ xăng SkyActiv-G, hộp số tự động 6 cấp và dẫn động cầu trước.",
   "identitySourceIds": [
     "grades",
     "listing"
@@ -83,16 +83,51 @@
         "brochure"
       ],
       "unit": "mm"
+    },
+    "torque": {
+      "status": "verified",
+      "value": 200,
+      "sourceIds": [
+        "grades"
+      ],
+      "unit": "Nm"
+    },
+    "transmission": {
+      "status": "verified",
+      "value": "Tự động 6 cấp",
+      "sourceIds": [
+        "grades"
+      ]
+    },
+    "drivetrain": {
+      "status": "verified",
+      "value": "Cầu trước",
+      "sourceIds": [
+        "grades"
+      ]
+    },
+    "dimensions": {
+      "status": "verified",
+      "value": "4.590 × 1.845 × 1.680 mm",
+      "sourceIds": [
+        "grades"
+      ]
     }
   },
   "image": {
-    "asset": null,
-    "rightsStatus": "unverified",
+    "asset": {
+      "url": "/images/vehicles/mazda-cx5-20l-luxury-vn-01.webp",
+      "thumbnail": "/images/vehicles/mazda-cx5-20l-luxury-vn-01-480.webp",
+      "alt": "Mazda CX-5 2.0L Luxury nhìn chếch từ phía trước",
+      "kind": "ai",
+      "width": 1200,
+      "height": 800
+    },
+    "rightsStatus": "verified",
     "sourceIds": [
-      "grades",
-      "brochure"
+      "grades"
     ],
-    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+    "note": "Ảnh minh họa AI do Codex ImageGen tạo cho Sảnh Ô tô. Nguồn liên kết dùng để đối chiếu ngoại thất."
   },
   "sources": {
     "grades": {

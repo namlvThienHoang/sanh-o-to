@@ -38,6 +38,10 @@ Bốn route dựng HTML theo yêu cầu. Module server-only `web/lib/api.ts` đ�
 
 Thanh chọn lưu tối đa hai ID và nhãn trong sessionStorage. Định dạng Mốc 1 được đọc theo chính ID cũ. API quyết định gợi ý thay thế. Trang gợi ý giữ cặp đã lưu, còn trang so sánh đã tải thành công đồng bộ hai vị trí theo URL. [Số đo local với tám hồ sơ](PROJECT_STATUS.md#mốc-5--tích-hợp-và-nghiệm-thu-local).
 
+## Bộ dữ liệu 30 hồ sơ
+
+Migration mở rộng ràng buộc nhóm xe cho Hatchback và Bán tải. JSONB tiếp tục là nơi lưu thông số, bằng chứng từng trường và metadata ảnh. Các trường thông số bổ sung là tùy chọn để API tiếp tục đọc được hồ sơ đã nhập trước đây. Next.js phục vụ WebP local trong `web/public/images/vehicles/`. Trang danh mục dùng `srcset` và tải ảnh theo vùng nhìn thấy.
+
 ## Đề xuất
 
 Với API nghiệp vụ, chạy bản Release, khởi động và làm nóng trước khi đo. Ghi endpoint, kịch bản truy vấn, cỡ mẫu, p50 và p95. Mục tiêu đề xuất là p95 ≤ 300 ms. Với giao diện, đo từ thao tác tìm hoặc lọc đến khi kết quả xuất hiện, đồng thời ghi trình duyệt và kích thước màn hình.
