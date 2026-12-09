@@ -2,6 +2,47 @@
 
 Cập nhật ngày 09/12/2026.
 
+## Môi trường local sau khi chuyển sang Compose
+
+Next.js production và API .NET Release chạy trực tiếp trên Windows ở cổng 3000 và 5160. Docker Desktop chạy PostgreSQL 18.7 từ `compose.yaml`, cổng loopback 55436 và volume `sanh-o-to_postgres-data`. Đã migrate và nhập tám JSON chuẩn vào container. Sau khi dừng cụm PostgreSQL Windows cũ, `/health/db` vẫn trả `ok`, API trả tám hồ sơ và danh mục hiển thị đủ tám thẻ. Số đo Mốc 5 bên dưới được ghi trước khi chuyển sang Compose. [Cách chạy local](../README.md#chạy-mốc-5-trên-windows).
+
+## Xác minh bản clone sạch và điều tra TTFB
+
+Ngày 09/12/2026, chạy lại [README](../README.md#chạy-mốc-5-trên-windows) trong bản clone riêng từ `ac6e323f337d40f8792f12e4fd039e7c12c8d05e` với các thay đổi cấu hình và tài liệu của lượt này. Bản clone tự tạo `.env`, chạy PostgreSQL 18.7 qua Compose project `sanh-o-to-local-verify-20261209` và volume mới cùng tên với hậu tố `_postgres-data` trên cổng 55438. Next.js production chạy trên cổng 3001, API .NET Release chạy trên cổng 5161. Phiên đang dùng trên cổng 3000, 5160 và 55437 tiếp tục hoạt động.
+
+- Validator đạt 8/8. Restore dotnet-ef 10.0.16 và build Release đạt 0 cảnh báo, 0 lỗi. EF ghi lỗi truy vấn bảng lịch sử lúc database còn trống rồi áp dụng migration `20261209025428_CreateVehicles` thành công. Import trả `{"created":8,"updated":0,"unchanged":0}`. PostgreSQL và API cùng xác nhận 8 hồ sơ.
+- `/health` và `/health/db` đều trả 200 và `ok`. `npm ci`, build production và `next start` thành công. Chrome mở đủ trang chủ, danh mục, chi tiết Xpander và so sánh Xpander–VF 8. Tìm Mazda được hai xe, lọc SUV/Crossover còn CX-5, từ khóa vô nghiệm hiện thông báo và chọn hai xe mở đúng bảng so sánh.
+- Máy Windows 10 Pro build 19045, Intel Core i5-4460S, 4 nhân và 15,91 GiB RAM nhìn thấy. Node.js 24.19.0, npm 11.17.0, Next.js 16.5.1, .NET SDK 10.0.401 và runtime 10.0.12, Docker Desktop 4.88.1, Docker Compose 5.4.0, Chrome 158.0.8127.108.
+
+### TTFB danh mục và chi tiết Xpander
+
+TTFB là `PerformanceNavigationTiming.responseStart`, tính từ lúc bắt đầu điều hướng đến byte phản hồi đầu tiên. Chrome headless dùng 1440 × 900, DPR 1, một tab và hồ sơ tạm mới mỗi lượt chạy. Cache trình duyệt bật và được dùng lại. Lượt lặp lại dùng đúng script chuỗi cũ với hai chu kỳ làm nóng. Đối chứng hai route đổi thứ tự theo cặp, qua `about:blank` giữa các lượt và làm nóng năm lần mỗi trang. A/B xen kẽ theo chu kỳ của chuỗi cũ trên cùng tiến trình Next.js, thay đổi duy nhất là chặn URL RSC chi tiết xe (`/xe/*?_rsc=*`) từ Chrome cho nhánh B. p95 là mẫu thứ `ceil(0,95 × n)`.
+
+| Lượt đo | Mẫu mỗi trang | Danh mục median / p95 (ms) | Xpander median / p95 (ms) | Lỗi danh mục / Xpander |
+| --- | ---: | ---: | ---: | ---: |
+| Tham chiếu tại `ac6e323` | 10 | 15,75 / 36,70 | 34,05 / 42,20 | 0 / 0 |
+| Chạy lại chuỗi cũ, không gắn trace | 10 | 32,80 / 51,40 | 70,00 / 117,30 | 0 / 0 |
+| Đối chứng chỉ hai route, không gắn trace | 30 | 33,65 / 74,90 | 28,70 / 103,00 | 0 / 0 |
+| Đối chứng chỉ hai route, có trace | 30 | 31,05 / 58,00 | 26,15 / 67,80 | 0 / 0 |
+| A · Tải trước chi tiết như bình thường | 10 | 31,75 / 49,80 | 59,40 / 91,30 | 0 / 0 |
+| B · Chặn tải trước chi tiết ở Chrome | 10 | 33,25 / 70,30 | 25,75 / 37,70 | 0 / 0 |
+
+API đo riêng bằng Node.js, 5 lượt làm nóng và 50 request tuần tự mỗi tuyến. Sau khi nhận hết body, median/p95 của danh mục là 15,36/21,87 ms và chi tiết là 14,13/21,23 ms. Cả hai tuyến đều có 50/50 HTTP 200 và phản hồi đúng.
+
+Trace tạm chạy ngoài cây mã nguồn và ghép từng tài liệu HTML với các request Undici của nó. Bộ đếm xác nhận đúng một request API trên từng lượt HTML đo được của mỗi route. Khoảng chờ API tính từ `undici:request:create` đến khi nhận hết body tại `undici:request:trailers`. Khoảng sau API tính từ mốc đó đến `ServerResponse.writeHead`. Khoảng sau API gồm cả xử lý JSON và dựng phản hồi nên thời gian render thuần vẫn chưa được tách.
+
+| Trace A/B | Danh mục A median / p95 (ms) | Xpander A median / p95 (ms) | Danh mục B median / p95 (ms) | Xpander B median / p95 (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Chờ hết body API | 9,91 / 17,43 | 28,42 / 59,13 | 13,93 / 41,36 | 10,75 / 17,62 |
+| Gửi header tới API → nhận header từ API | 6,87 / 15,21 | 25,71 / 52,99 | 10,88 / 38,17 | 7,76 / 15,82 |
+| Hết body API → Next.js chuẩn bị header HTML | 5,51 / 14,92 | 9,48 / 14,20 | 7,12 / 9,90 | 6,26 / 9,72 |
+
+Khi mở Xpander ngay sau danh mục theo chuỗi cũ, tải trước các trang xe tạo các request RSC riêng cùng gọi API. Trong A/B, lượt HTML Xpander có request API chồng với các lượt RSC ở 6/10 mẫu A và 0/10 mẫu B. Khi chặn tải trước ở Chrome, chênh lệch median TTFB đảo từ Xpander chậm hơn 27,65 ms sang nhanh hơn 7,50 ms, đồng thời khoảng chờ API của Xpander giảm. Kết quả xác định tải trước cạnh tranh với lượt mở chi tiết là nguyên nhân chính của chênh lệch tái hiện trong chuỗi này. Trace chưa phân giải thời gian chờ thành lập lịch Windows, xử lý .NET và truy vấn SQL. Tiến trình gắn trace đã dừng sau khi đo.
+
+**Mốc kế tiếp.** Đánh giá cách giới hạn tải trước các liên kết xe trong danh mục, đo lại cả luồng bấm liên kết bình thường và điều hướng trực tiếp trước khi quyết định đổi hành vi.
+
+**Giới hạn và phần còn cần xác minh.** Số đo dùng tám hồ sơ thật chưa có ảnh, trên cùng máy qua loopback, với một người thao tác. Tải trước có thể tự phát sinh nhiều request đồng thời. Chưa đo thêm dữ liệu, người dùng đồng thời, mạng từ xa hay cache lạnh. Safari/iOS và VoiceOver vẫn ở trạng thái chưa xác minh.
+
 ## Mốc 5 · Tích hợp và nghiệm thu local
 
 Ngày 09/12/2026, nghiệm thu trên Windows với backend `be73750` và giao diện gốc `21f3662`. Cây làm việc sạch trước khi tích hợp. Bốn route Next.js đã chuyển sang đọc API phía server. [Chạy frontend và backend](../README.md#chạy-mốc-5-trên-windows) · [Trang chủ local](http://127.0.0.1:3000/) · [Mở bảng Xpander–VF 8](http://127.0.0.1:3000/so-sanh?a=mitsubishi-new-xpander-at-premium-my27-vn&b=vinfast-vf8-the-he-moi-comfort-vn-01).
@@ -61,7 +102,7 @@ Các số liệu trên chỉ đại diện cho tám hồ sơ thật ở local, s
 
 ## Mốc 4 · PostgreSQL, nhập dữ liệu và API đọc
 
-Đã triển khai backend Windows theo [hợp đồng Mốc 3](DATA_CONTRACT.md) tại `591852d`. Migration `20261209025428_CreateVehicles` tạo bảng hồ sơ. Tác vụ nhập và ba tuyến đọc dùng project ASP.NET Core và cấu hình kết nối PostgreSQL hiện có. [Thiết kế lưu trữ](ARCHITECTURE.md#lưu-trữ-và-api-đọc-mốc-4) · [Lệnh chạy Windows](../README.md#thiết-lập-backend-mốc-4-trên-windows).
+Đã triển khai backend Windows theo [hợp đồng Mốc 3](DATA_CONTRACT.md) tại `591852d`. Migration `20261209025428_CreateVehicles` tạo bảng hồ sơ. Tác vụ nhập và ba tuyến đọc dùng project ASP.NET Core và cấu hình kết nối PostgreSQL hiện có. [Thiết kế lưu trữ](ARCHITECTURE.md#lưu-trữ-và-api-đọc-mốc-4) · [Lệnh chạy Windows](../README.md#thiết-lập-postgresql-và-api-trên-windows).
 
 ### Migration và nhập trên PostgreSQL local
 
