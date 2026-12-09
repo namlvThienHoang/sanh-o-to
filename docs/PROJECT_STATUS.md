@@ -2,6 +2,16 @@
 
 Cập nhật ngày 09/12/2026.
 
+## Mốc 3 · Hợp đồng dữ liệu
+
+Đã ghi [hợp đồng dữ liệu](DATA_CONTRACT.md) dựa trên commit Mốc 2 `3ba1fe6`, các kiểu và luồng frontend hiện tại. Hợp đồng mô tả dữ liệu trả cho danh mục, chi tiết, so sánh, các trạng thái theo từng giá trị và cách gắn nguồn. Giá dùng số nguyên VND. Đời xe và năm sản xuất theo phạm vi có trường riêng. Ảnh thiếu quyền tái sử dụng xuất dưới dạng rỗng.
+
+**Quyết định Mốc 3.** Danh mục tìm theo hãng hoặc mẫu, chuẩn hóa dấu và lọc nhóm đồng thời với từ khóa. URL chi tiết cũ giải thích chênh lệch cấu hình hoặc tình trạng xác minh đời xe rồi đưa liên kết hồ sơ hiện có. URL so sánh giữ vị trí A/B và yêu cầu xác nhận cặp thay thế trước khi mở URL mới. Nhập lại theo ID bất biến trong một giao dịch. Lần nhập lại cùng bộ tám JSON phải có 0 hồ sơ mới và 0 thay đổi nghiệp vụ.
+
+**Kiểm tra.** `node data/validate-vehicles.mjs` đạt cho cả 8 hồ sơ. Đối chiếu đủ tám hồ sơ với hợp đồng, gồm 3 giá đơn, 4 khoảng giá theo màu, 1 giá xung đột, 1 đời xe đã xác minh, 3 năm sản xuất có phạm vi và 8 ảnh rỗng. [Bảng đối chiếu](DATA_CONTRACT.md#đối-chiếu-đủ-tám-hồ-sơ-mốc-2).
+
+**Còn bỏ ngỏ.** Tên tuyến API và cấu trúc PostgreSQL sẽ được chốt khi triển khai. Cần làm rõ cách giữ phiên bản bộ nguồn, cách chọn bản đại diện khi có nhiều đời và bổ sung các bằng chứng đã liệt kê trong hợp đồng. [Các điểm còn bỏ ngỏ](DATA_CONTRACT.md#còn-bỏ-ngỏ).
+
 ## Mốc 2 · Bộ JSON nguồn đã kiểm tra
 
 Bộ [data/vehicles](../data/vehicles/) có tám hồ sơ cấu hình Việt Nam gồm 3 Sedan, 2 SUV/Crossover và 3 MPV. Đã xác minh hãng, mẫu, phiên bản của 8/8 cấu hình và giá tham khảo của 7/8. Bốn hồ sơ có khoảng giá theo màu. Xpander AT Premium là cấu hình duy nhất đã xác minh được model year (MY27) và còn thiếu dung tích xi lanh chính xác. Kia Carnival còn chờ xác nhận phạm vi áp dụng của hai mức giá. Có 0/8 hồ sơ đã xác minh đồng thời đời xe, giá và toàn bộ thông số so sánh áp dụng. Chưa có ảnh nào đủ căn cứ tái sử dụng. [Bảng đối chiếu và quy ước JSON](VEHICLE_DATA.md#bộ-json-nguồn-mốc-2).
@@ -90,4 +100,4 @@ Chạy Chrome headless 158.0.8127.108 trên Windows với Playwright. Hai khung 
 
 ## Mốc kế tiếp
 
-Chốt hợp đồng dữ liệu của mốc tích hợp trước khi thiết kế PostgreSQL và API nghiệp vụ. Hợp đồng cần hỗ trợ đời xe và ảnh rỗng, năm sản xuất theo phạm vi nguồn, giá theo màu và giá đang chờ xác minh, thông số có trạng thái và dấu vết nguồn, cùng cách xử lý bốn ID prototype khi mở URL chi tiết hoặc so sánh. [Yêu cầu mốc tích hợp](VEHICLE_DATA.md#kiểm-tra-và-yêu-cầu-mốc-tích-hợp).
+Triển khai lưu trữ PostgreSQL, tác vụ nhập dữ liệu và API nghiệp vụ theo hợp đồng Mốc 3. Dùng các ca nhập lại, giá và thông số có trạng thái, nguồn, danh mục và URL A/B làm cơ sở nghiệm thu khi nối frontend. [Tiêu chí nghiệm thu khi triển khai](DATA_CONTRACT.md#tiêu-chí-nghiệm-thu-khi-triển-khai).
