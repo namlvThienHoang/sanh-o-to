@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/api/">
+    <Project Path="api/SanhOto.Api/SanhOto.Api.csproj" />
+  </Folder>
+</Solution>

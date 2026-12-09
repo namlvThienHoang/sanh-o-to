@@ -1,0 +1,25 @@
+# Frontend
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+
+# .NET and IDEs
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+TestResults/
+
+# Local configuration
+.env*
+!.env.example
+appsettings.Local.json
+
+# OS
+Thumbs.db
+.DS_Store
