@@ -1,0 +1,111 @@
+{
+  "id": "mazda3-sedan-15l-premium-vn-01",
+  "market": "VN",
+  "make": "Mazda",
+  "model": "Mazda3",
+  "version": "1.5L Premium",
+  "group": "sedan",
+  "configuration": "Sedan 1.5L Premium trong danh mục Việt Nam.",
+  "identitySourceIds": [
+    "grades",
+    "listing"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "grades",
+      "listing"
+    ],
+    "note": "Nguồn xác nhận cấu hình đang công bố tại Việt Nam, chưa nêu đời xe (model year)."
+  },
+  "price": {
+    "status": "verified",
+    "currency": "VND",
+    "min": 719000000,
+    "max": 719000000,
+    "sourceIds": [
+      "listing",
+      "grades"
+    ],
+    "note": "Giá niêm yết của phiên bản. Hai nguồn hiển thị một mức giá."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "grades"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 82,
+      "sourceIds": [
+        "grades",
+        "listing"
+      ],
+      "unit": "kW",
+      "original": {
+        "value": 110,
+        "unit": "hp"
+      },
+      "approximate": true
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1496,
+      "sourceIds": [
+        "grades",
+        "listing"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "grades"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "listing"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2725,
+      "sourceIds": [
+        "grades",
+        "listing"
+      ],
+      "unit": "mm"
+    }
+  },
+  "image": {
+    "asset": null,
+    "rightsStatus": "unverified",
+    "sourceIds": [
+      "grades",
+      "listing"
+    ],
+    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+  },
+  "sources": {
+    "grades": {
+      "publisher": "Mazda Việt Nam",
+      "url": "https://mazdamotors.vn/vehicles/mazda3/grades",
+      "checkedOn": "2026-12-09",
+      "scope": "Bảng giá và thông số Mazda3 sedan tại Việt Nam, cột 1.5L Premium."
+    },
+    "listing": {
+      "publisher": "THACO AUTO",
+      "url": "https://thacoauto.vn/booking-online/mazda3-15l-premium",
+      "checkedOn": "2026-12-09",
+      "scope": "Giá niêm yết, ảnh và bảng thông số của Mazda3 sedan 1.5L Premium tại Việt Nam."
+    }
+  },
+  "issues": []
+}

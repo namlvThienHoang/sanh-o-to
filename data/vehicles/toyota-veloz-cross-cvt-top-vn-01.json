@@ -1,0 +1,126 @@
+{
+  "id": "toyota-veloz-cross-cvt-top-vn-01",
+  "market": "VN",
+  "make": "Toyota",
+  "model": "Veloz Cross",
+  "version": "CVT Top",
+  "group": "mpv",
+  "configuration": "Veloz Cross CVT Top 7 chỗ tại Việt Nam.",
+  "identitySourceIds": [
+    "priceList",
+    "brochure",
+    "specs"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "priceList",
+      "brochure",
+      "specs"
+    ],
+    "note": "Nguồn xác nhận cấu hình đang công bố tại Việt Nam, chưa nêu đời xe (model year)."
+  },
+  "price": {
+    "status": "verified",
+    "currency": "VND",
+    "min": 660000000,
+    "max": 668000000,
+    "sourceIds": [
+      "priceList",
+      "recentPrice"
+    ],
+    "rangeReason": "exterior_color",
+    "note": "Màu Trắng ngọc trai (089) cao hơn 8.000.000 VND so với màu tiêu chuẩn."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "priceList",
+        "brochure",
+        "specs"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 78,
+      "sourceIds": [
+        "brochure",
+        "specs"
+      ],
+      "unit": "kW"
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1496,
+      "sourceIds": [
+        "brochure",
+        "specs"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "priceList",
+        "specs"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 7,
+      "sourceIds": [
+        "priceList",
+        "specs"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2750,
+      "sourceIds": [
+        "brochure",
+        "specs"
+      ],
+      "unit": "mm"
+    }
+  },
+  "image": {
+    "asset": null,
+    "rightsStatus": "unverified",
+    "sourceIds": [
+      "priceList",
+      "brochure",
+      "specs"
+    ],
+    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+  },
+  "sources": {
+    "priceList": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/tin-tuc/thong-tin-bo-tro/gia-xe-veloz-cross-43152",
+      "checkedOn": "2026-12-09",
+      "scope": "Bảng giá Việt Nam tháng 05/2026, bản CVT Top theo màu, xe xăng 7 chỗ."
+    },
+    "recentPrice": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/tin-tuc/thong-tin-bo-tro/veloz-cross-gia-lan-banh-45445",
+      "checkedOn": "2026-12-09",
+      "scope": "Bài tháng 11/2026 có bảng giá niêm yết tham khảo tách khỏi giá lăn bánh của CVT Top."
+    },
+    "brochure": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/PDFs/0CB473FF177C11F54ED9305ED577C675.pdf#page=8",
+      "checkedOn": "2026-12-09",
+      "scope": "Brochure Veloz Cross Việt Nam, bảng đặc tính kỹ thuật ở trang 8, cột CVT Top."
+    },
+    "specs": {
+      "publisher": "Toyota An Thành Fukushima",
+      "url": "https://taf.toyota.com.vn/thong-so-ky-thuat-san-pham/thong-so-ky-thuat-toyota-veloz-cross-cvt-top/",
+      "checkedOn": "2026-12-09",
+      "scope": "Bảng thông số của đại lý Toyota tại Việt Nam, riêng Veloz Cross CVT Top."
+    }
+  },
+  "issues": []
+}

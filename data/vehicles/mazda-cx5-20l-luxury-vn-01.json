@@ -1,0 +1,134 @@
+{
+  "id": "mazda-cx5-20l-luxury-vn-01",
+  "market": "VN",
+  "make": "Mazda",
+  "model": "CX-5",
+  "version": "2.0L Luxury",
+  "group": "suv",
+  "configuration": "CX-5 2.0L Luxury dẫn động cầu trước trong danh mục Việt Nam.",
+  "identitySourceIds": [
+    "grades",
+    "listing"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "grades",
+      "listing",
+      "brochure"
+    ],
+    "note": "Nguồn xác nhận cấu hình đang công bố tại Việt Nam, chưa nêu đời xe (model year)."
+  },
+  "price": {
+    "status": "verified",
+    "currency": "VND",
+    "min": 789000000,
+    "max": 789000000,
+    "sourceIds": [
+      "listing",
+      "grades"
+    ],
+    "note": "Giá niêm yết của 2.0L Luxury."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "grades"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 114.8,
+      "sourceIds": [
+        "grades",
+        "brochure"
+      ],
+      "unit": "kW",
+      "original": {
+        "value": 154,
+        "unit": "hp"
+      },
+      "approximate": true
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1998,
+      "sourceIds": [
+        "grades",
+        "brochure"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "grades"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "brochure"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2700,
+      "sourceIds": [
+        "grades",
+        "brochure"
+      ],
+      "unit": "mm"
+    }
+  },
+  "image": {
+    "asset": null,
+    "rightsStatus": "unverified",
+    "sourceIds": [
+      "grades",
+      "brochure"
+    ],
+    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+  },
+  "sources": {
+    "grades": {
+      "publisher": "Mazda Việt Nam",
+      "url": "https://mazdamotors.vn/vehicles/mazda-cx-5/grades",
+      "checkedOn": "2026-12-09",
+      "scope": "Danh mục giá và thông số tại Việt Nam, cột 2.0L Luxury."
+    },
+    "listing": {
+      "publisher": "THACO AUTO",
+      "url": "https://www.thacoauto.vn/booking-online/new-mazda-cx-5-20l-luxury",
+      "checkedOn": "2026-12-09",
+      "scope": "Giá niêm yết và cấu hình 2.0L Luxury tại Việt Nam."
+    },
+    "brochure": {
+      "publisher": "Mazda Việt Nam",
+      "url": "https://mazdamotors.vn/media/nyonsmri/e-brochure-mazda-cx-5-230625.pdf#page=8",
+      "checkedOn": "2026-12-09",
+      "scope": "Brochure Việt Nam, cột Luxury của động cơ 2.0L, gồm số chỗ."
+    },
+    "oldOffer": {
+      "publisher": "Mazda Việt Nam",
+      "url": "https://mazdamotors.vn/offers/offers/b16-offers/mazda-uu-dai-gia-bo-doi-suv-cx-5-va-cx-8-trong-thang-4-2024",
+      "checkedOn": "2026-12-09",
+      "scope": "Chương trình tháng 4/2024 có CX-5 2.5 Signature Exclusive, dùng đối chiếu cấu hình prototype."
+    }
+  },
+  "issues": [
+    {
+      "field": "identity",
+      "status": "resolved",
+      "sourceIds": [
+        "oldOffer",
+        "grades"
+      ],
+      "note": "Mazda từng công bố 2.5 Signature Exclusive trong bảng ưu đãi tháng 4/2024. Danh mục đã kiểm tra không có giá của bản 2.5. Chọn 2.0L Luxury với giá và thông số cùng phiên bản."
+    }
+  ]
+}

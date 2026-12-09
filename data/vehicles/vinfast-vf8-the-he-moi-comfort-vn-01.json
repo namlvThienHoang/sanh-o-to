@@ -1,0 +1,161 @@
+{
+  "id": "vinfast-vf8-the-he-moi-comfort-vn-01",
+  "market": "VN",
+  "make": "VinFast",
+  "model": "VF 8",
+  "version": "Comfort",
+  "group": "suv",
+  "configuration": "VF 8 Thế hệ mới, cấu hình Tiêu chuẩn 3 trong bảng MSRP, dẫn động cầu trước.",
+  "identitySourceIds": [
+    "product",
+    "pricePolicy",
+    "launch"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "product",
+      "launch",
+      "pricePolicy"
+    ],
+    "note": "Hãng dùng tên Thế hệ mới và ghi ngày ra mắt 20/05/2026. Chưa thấy hãng gán model year cho Comfort."
+  },
+  "price": {
+    "status": "verified",
+    "currency": "VND",
+    "min": 899000000,
+    "max": 911000000,
+    "sourceIds": [
+      "product",
+      "pricePolicy"
+    ],
+    "rangeReason": "exterior_color",
+    "note": "MSRP Tiêu chuẩn 3 kèm pin, gồm VAT. Màu tiêu chuẩn 899.000.000 VND. Mức phụ thu ngoại thất cao nhất 12.000.000 VND theo cột VF 8 Thế hệ mới, áp dụng cho Đen Jet Black + nóc bạc."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "electric",
+      "sourceIds": [
+        "launch",
+        "product"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 170,
+      "sourceIds": [
+        "launch"
+      ],
+      "unit": "kW"
+    },
+    "displacement": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "launch",
+        "product"
+      ]
+    },
+    "battery": {
+      "status": "verified",
+      "value": 60.13,
+      "sourceIds": [
+        "product",
+        "launch"
+      ],
+      "unit": "kWh",
+      "basis": "usable"
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "product"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2840,
+      "sourceIds": [
+        "product"
+      ],
+      "unit": "mm"
+    }
+  },
+  "image": {
+    "asset": null,
+    "rightsStatus": "unverified",
+    "sourceIds": [
+      "product",
+      "launch"
+    ],
+    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+  },
+  "sources": {
+    "product": {
+      "publisher": "VinFast Việt Nam",
+      "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8-the-all-new-2026",
+      "checkedOn": "2026-12-09",
+      "scope": "Trang thông số và hỏi đáp VF 8 Thế hệ mới tại Việt Nam, xác nhận tên Comfort và giá từ 899 triệu."
+    },
+    "launch": {
+      "publisher": "VinFast Việt Nam",
+      "url": "https://vinfastauto.com/vn_vi/vinfast-ra-mat-vf-8-the-he-moi-nang-cap-trai-nghiem-toan-dien-cho-nguoi-dung",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông cáo ngày 20/05/2026 tại Việt Nam, nêu công suất bằng kW và giá lúc ra mắt."
+    },
+    "pricePolicy": {
+      "publisher": "VinFast Việt Nam",
+      "url": "https://static-cms-prod.vinfastauto.com/20261202_thong-bao-chinh-sach-gia-ban-cac-dong-xe-vinfast-thang-12.2026.pdf",
+      "checkedOn": "2026-12-09",
+      "scope": "Chính sách Việt Nam áp dụng từ 02/12/2026, phần A MSRP Tiêu chuẩn 3 và phần B.3 phụ thu màu cột VF 8 Thế hệ mới."
+    },
+    "plus": {
+      "publisher": "VinFast Việt Nam",
+      "url": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
+      "checkedOn": "2026-12-09",
+      "scope": "Trang cấu hình VF 8 Eco và Plus thế hệ trước tại Việt Nam, dùng đối chiếu prototype."
+    }
+  },
+  "issues": [
+    {
+      "field": "price",
+      "status": "resolved",
+      "sourceIds": [
+        "launch",
+        "product",
+        "pricePolicy"
+      ],
+      "note": "Thông cáo ra mắt ghi 999.000.000 VND. Chính sách tháng 12 và trang sản phẩm xác nhận MSRP tháng 12 là 899.000.000 VND trước phụ thu màu."
+    },
+    {
+      "field": "identity",
+      "status": "resolved",
+      "sourceIds": [
+        "plus",
+        "pricePolicy",
+        "product"
+      ],
+      "note": "Chính sách tách VF 8 Plus pin CATL–US và VF 8 Thế hệ mới. Hồ sơ chọn Comfort thế hệ mới."
+    },
+    {
+      "field": "specifications.power",
+      "status": "resolved",
+      "sourceIds": [
+        "product",
+        "launch"
+      ],
+      "note": "Trang sản phẩm ghi nhãn kW/hp. Thông cáo xác nhận 170 kW (228 mã lực)."
+    },
+    {
+      "field": "range",
+      "status": "pending",
+      "sourceIds": [
+        "product",
+        "launch"
+      ],
+      "note": "Quãng đường NEDC chênh giữa thông cáo (lên tới 500 km) và trang sản phẩm (480 km). Chờ xác nhận nếu bổ sung chỉ tiêu này."
+    }
+  ]
+}

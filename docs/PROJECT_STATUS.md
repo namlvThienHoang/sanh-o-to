@@ -2,7 +2,17 @@
 
 Cập nhật ngày 09/12/2026.
 
+## Mốc 2 · Bộ JSON nguồn đã kiểm tra
+
+Bộ [data/vehicles](../data/vehicles/) có tám hồ sơ cấu hình Việt Nam gồm 3 Sedan, 2 SUV/Crossover và 3 MPV. Đã xác minh hãng, mẫu, phiên bản của 8/8 cấu hình và giá tham khảo của 7/8. Bốn hồ sơ có khoảng giá theo màu. Xpander AT Premium là cấu hình duy nhất đã xác minh được model year (MY27) và còn thiếu dung tích xi lanh chính xác. Kia Carnival còn chờ xác nhận phạm vi áp dụng của hai mức giá. Có 0/8 hồ sơ đã xác minh đồng thời đời xe, giá và toàn bộ thông số so sánh áp dụng. Chưa có ảnh nào đủ căn cứ tái sử dụng. [Bảng đối chiếu và quy ước JSON](VEHICLE_DATA.md#bộ-json-nguồn-mốc-2).
+
+Đối chiếu các trường theo trang chi tiết và bảng so sánh trong `web/lib/vehicles.ts`. Cả bốn ID mẫu cần xử lý ở mốc tích hợp. Hai mẫu chuyển phiên bản đại diện là CX-5 2.0L Luxury và VF 8 Thế hệ mới Comfort. Các thay đổi Mốc 2 nằm trong dữ liệu nguồn, lệnh kiểm tra và tài liệu.
+
+Chạy `node data/validate-vehicles.mjs` bằng Node.js 24.19.0. Cả 8 JSON đọc được, tên file khớp ID, ID duy nhất, kiểu số và đơn vị hợp lệ, cận giá nguyên VND đúng thứ tự và các giá trị đã xác minh đều trỏ tới nguồn có ngày kiểm tra và phạm vi.
+
 ## Mốc 1 · Prototype đã chạy local
+
+Chủ dự án xác nhận ngày 09/12/2026 đã duyệt hướng giao diện Mốc 1 tại commit `21f3662`. Giao diện và các luồng đã nghiệm thu là cơ sở cho mốc tích hợp.
 
 Đã hoàn thành bốn màn hình tiếng Việt với bốn hồ sơ mẫu thuộc ba nhóm xe. Frontend đọc dữ liệu trong `web/lib/vehicles.ts` và phục vụ ảnh WebP cùng phông chữ từ `web/public/`. Chi phí dịch vụ chạy prototype là 0 đồng. Khi bắt đầu Mốc 1, nhánh `main` theo dõi `origin/main` và cây làm việc sạch.
 
@@ -40,7 +50,7 @@ Chạy Chrome headless 158.0.8127.108 trên Windows với Playwright. Hai khung 
 | Trang chủ | [1440 px](screenshots/moc-1/trang-chu-1440.png) | [390 px](screenshots/moc-1/trang-chu-390.png) |
 | So sánh | [1440 px](screenshots/moc-1/so-sanh-1440.png) | [390 px](screenshots/moc-1/so-sanh-390.png) |
 
-**Còn cần xác minh** trên điện thoại cảm ứng thật, Safari/iOS và bằng trình đọc màn hình. Đánh giá thẩm mỹ portfolio chờ chủ dự án review. Giá, cấu hình và độ khớp của ảnh với phiên bản thương mại chờ mốc dữ liệu thật.
+**Còn cần xác minh** trên điện thoại cảm ứng thật, Safari/iOS và bằng trình đọc màn hình. Kết quả đối chiếu giá, cấu hình và quyền sử dụng ảnh được ghi ở Mốc 2.
 
 ## Mốc 0 · Đã làm
 
@@ -80,4 +90,4 @@ Chạy Chrome headless 158.0.8127.108 trên Windows với Playwright. Hai khung 
 
 ## Mốc kế tiếp
 
-Review giao diện prototype từ bản local và ảnh nghiệm thu. Sau khi chốt hướng thiết kế, xác minh danh sách hồ sơ và nguồn hãng cho mốc dữ liệu thật.
+Chốt hợp đồng dữ liệu của mốc tích hợp trước khi thiết kế PostgreSQL và API nghiệp vụ. Hợp đồng cần hỗ trợ đời xe và ảnh rỗng, năm sản xuất theo phạm vi nguồn, giá theo màu và giá đang chờ xác minh, thông số có trạng thái và dấu vết nguồn, cùng cách xử lý bốn ID prototype khi mở URL chi tiết hoặc so sánh. [Yêu cầu mốc tích hợp](VEHICLE_DATA.md#kiểm-tra-và-yêu-cầu-mốc-tích-hợp).

@@ -1,0 +1,166 @@
+{
+  "id": "kia-new-carnival-22d-signature-7s-vn-01",
+  "market": "VN",
+  "make": "Kia",
+  "model": "Carnival",
+  "version": "2.2D Signature 7S",
+  "group": "mpv",
+  "configuration": "New Carnival diesel 7 chỗ, cấu hình tiêu chuẩn của phiên bản Signature.",
+  "identitySourceIds": [
+    "listing",
+    "specs",
+    "thaco"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "listing",
+      "specs"
+    ],
+    "note": "Kia ghi năm sản xuất 2026 trong bảng giá. Chưa xác minh được model year."
+  },
+  "productionYear": {
+    "status": "verified",
+    "value": 2026,
+    "sourceIds": [
+      "listing"
+    ]
+  },
+  "price": {
+    "status": "conflict",
+    "currency": "VND",
+    "sourceIds": [
+      "listing",
+      "thaco",
+      "booking"
+    ],
+    "note": "Giá niêm yết 1.569.000.000 VND trên THACO AUTO trùng với bảng giá Kia cho xe sản xuất năm 2026. Trang đặt xe Kia ghi giá bán 1.409.000.000 VND cho Signature 7 ghế và chưa rõ phạm vi áp dụng."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "diesel",
+      "sourceIds": [
+        "specs",
+        "thaco"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 148.4,
+      "sourceIds": [
+        "specs",
+        "thaco"
+      ],
+      "unit": "kW",
+      "original": {
+        "value": 199,
+        "unit": "hp"
+      },
+      "approximate": true
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 2151,
+      "sourceIds": [
+        "thaco"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "specs",
+        "thaco"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 7,
+      "sourceIds": [
+        "specs",
+        "thaco"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 3090,
+      "sourceIds": [
+        "specs",
+        "thaco"
+      ],
+      "unit": "mm"
+    }
+  },
+  "image": {
+    "asset": null,
+    "rightsStatus": "unverified",
+    "sourceIds": [
+      "thaco",
+      "brochure"
+    ],
+    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+  },
+  "sources": {
+    "listing": {
+      "publisher": "Kia Việt Nam",
+      "url": "https://kiavietnam.com.vn/gia-xe",
+      "checkedOn": "2026-12-09",
+      "scope": "Bảng giá New Carnival tại Việt Nam, lô sản xuất năm 2026, 2.2D Signature 7S. Ưu đãi ghi riêng."
+    },
+    "thaco": {
+      "publisher": "THACO AUTO",
+      "url": "https://thacoauto.vn/booking-online/kia-new-carnival-22d-signature-7s",
+      "checkedOn": "2026-12-09",
+      "scope": "Giá niêm yết và thông số bản 2.2D Signature 7S tiêu chuẩn tại Việt Nam. Các gói nội thất và ghế VIP nằm ở mục riêng."
+    },
+    "specs": {
+      "publisher": "Kia Việt Nam",
+      "url": "https://kiavietnam.com.vn/chi-tiet-san-pham/new-carnival-22d-signature-7s/thong-so-ky-thuat",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông số đúng bản New Carnival 2.2D Signature 7S."
+    },
+    "booking": {
+      "publisher": "Kia Việt Nam",
+      "url": "https://carnival.kiavietnam.com.vn/dat-xe-truc-tuyen",
+      "checkedOn": "2026-12-09",
+      "scope": "Trang đặt xe 2.2D Signature 7 ghế, chưa thấy kỳ áp dụng hoặc năm sản xuất cho giá bán."
+    },
+    "brochure": {
+      "publisher": "Kia Việt Nam",
+      "url": "https://kiavietnam.com.vn/storage/e-brochure/e-brochure-new-carnival-hybrid-2026.pdf#page=1",
+      "checkedOn": "2026-12-09",
+      "scope": "Brochure New Carnival Việt Nam có bảng Chung cho các bản diesel và hybrid, cột 2.2D Signature 7S."
+    }
+  },
+  "issues": [
+    {
+      "field": "price",
+      "status": "pending",
+      "sourceIds": [
+        "listing",
+        "thaco",
+        "booking"
+      ],
+      "note": "Xác nhận trang đặt xe 1.409.000.000 VND áp dụng cho kỳ, lô xe hoặc chương trình nào.",
+      "observedValues": [
+        {
+          "value": 1569000000,
+          "unit": "VND",
+          "sourceIds": [
+            "listing",
+            "thaco"
+          ]
+        },
+        {
+          "value": 1409000000,
+          "unit": "VND",
+          "sourceIds": [
+            "booking"
+          ]
+        }
+      ]
+    }
+  ]
+}

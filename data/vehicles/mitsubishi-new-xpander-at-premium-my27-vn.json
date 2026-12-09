@@ -1,0 +1,138 @@
+{
+  "id": "mitsubishi-new-xpander-at-premium-my27-vn",
+  "market": "VN",
+  "make": "Mitsubishi",
+  "model": "Xpander",
+  "version": "AT Premium",
+  "group": "mpv",
+  "configuration": "New Xpander AT Premium MY27, giá bán lẻ 662 triệu đồng, có tùy chọn camera 360° trên trang sản phẩm.",
+  "identitySourceIds": [
+    "priceList",
+    "product"
+  ],
+  "modelYear": {
+    "status": "verified",
+    "value": 2027,
+    "sourceIds": [
+      "priceList"
+    ]
+  },
+  "productionYear": {
+    "status": "verified",
+    "value": 2026,
+    "sourceIds": [
+      "priceList",
+      "december"
+    ]
+  },
+  "price": {
+    "status": "verified",
+    "currency": "VND",
+    "min": 662000000,
+    "max": 662000000,
+    "sourceIds": [
+      "priceList",
+      "product",
+      "december"
+    ],
+    "note": "Giá niêm yết MY27. Bảng hãng có dòng MY26 với giá riêng."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "product"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 77.2,
+      "sourceIds": [
+        "product"
+      ],
+      "unit": "kW",
+      "original": {
+        "value": 105,
+        "unit": "PS"
+      },
+      "approximate": true
+    },
+    "displacement": {
+      "status": "unknown",
+      "sourceIds": [
+        "product",
+        "brochure"
+      ],
+      "note": "Trang cấu hình khớp giá MY27 ghi 1.5L MIVEC. Chưa tìm được dung tích chính xác theo cm³ cho MY27.",
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "product"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 7,
+      "sourceIds": [
+        "product"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2775,
+      "sourceIds": [
+        "product"
+      ],
+      "unit": "mm"
+    }
+  },
+  "image": {
+    "asset": null,
+    "rightsStatus": "unverified",
+    "sourceIds": [
+      "product"
+    ],
+    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+  },
+  "sources": {
+    "priceList": {
+      "publisher": "Mitsubishi Motors Việt Nam",
+      "url": "https://www.mitsubishi-motors.com.vn/en/price",
+      "checkedOn": "2026-12-09",
+      "scope": "Bảng giá tiếng Anh cho thị trường Việt Nam, phân biệt AT Premium MY27 giá 662 triệu và MY26 giá 659 triệu, đều ghi năm sản xuất 2026."
+    },
+    "product": {
+      "publisher": "Mitsubishi Motors Việt Nam",
+      "url": "https://www.mitsubishi-motors.com.vn/newxpander",
+      "checkedOn": "2026-12-09",
+      "scope": "Trang New Xpander Việt Nam, cột AT Premium cùng giá 662 triệu, thông số ở các hàng dùng cho so sánh."
+    },
+    "december": {
+      "publisher": "Mitsubishi Motors Việt Nam",
+      "url": "https://mitsubishi-motors.com.vn/tin-tuc/chuong-trinh-khuyen-mai-mua-xe-thang-122026-n154227.html",
+      "checkedOn": "2026-12-09",
+      "scope": "Bảng giá bán lẻ trước ưu đãi tháng 12/2026, xe AT Premium sản xuất năm 2026 giá 662 triệu."
+    },
+    "brochure": {
+      "publisher": "Mitsubishi Motors Việt Nam",
+      "url": "https://www.mitsubishi-motors.com.vn/w/wp-content/uploads/2025/09/260410_MMV-RNRNX25_Leaflet_V5_Single_FA_Website.pdf#page=6",
+      "checkedOn": "2026-12-09",
+      "scope": "Brochure New Xpander Việt Nam, cột AT Premium ghi động cơ 1.5L MIVEC, thiếu dung tích chính xác theo cm³ và nhãn MY27."
+    }
+  },
+  "issues": [
+    {
+      "field": "specifications.displacement",
+      "status": "pending",
+      "sourceIds": [
+        "product",
+        "brochure"
+      ],
+      "note": "Chờ thông số theo cm³ hoặc tài liệu chứng nhận đúng cấu hình MY27."
+    }
+  ]
+}

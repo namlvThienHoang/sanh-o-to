@@ -1,0 +1,125 @@
+{
+  "id": "toyota-vios-15g-cvt-vn-01",
+  "market": "VN",
+  "make": "Toyota",
+  "model": "Vios",
+  "version": "1.5G-CVT",
+  "group": "sedan",
+  "configuration": "Vios 1.5G-CVT tại Việt Nam.",
+  "identitySourceIds": [
+    "priceList",
+    "brochure"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "priceList",
+      "brochure"
+    ],
+    "note": "Nguồn xác nhận cấu hình đang công bố tại Việt Nam, chưa nêu đời xe (model year)."
+  },
+  "productionYear": {
+    "status": "verified",
+    "value": 2026,
+    "sourceIds": [
+      "dealer"
+    ],
+    "note": "Phạm vi xác nhận là xe được niêm yết tại Toyota Nankai Hải Phòng."
+  },
+  "price": {
+    "status": "verified",
+    "currency": "VND",
+    "min": 545000000,
+    "max": 553000000,
+    "sourceIds": [
+      "priceList",
+      "recentPrice"
+    ],
+    "rangeReason": "exterior_color",
+    "note": "Màu Trắng ngọc trai cao hơn các màu còn lại 8.000.000 VND."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "priceList"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 79,
+      "sourceIds": [
+        "brochure"
+      ],
+      "unit": "kW"
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1496,
+      "sourceIds": [
+        "brochure",
+        "priceList"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "priceList"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "priceList"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2550,
+      "sourceIds": [
+        "brochure"
+      ],
+      "unit": "mm"
+    }
+  },
+  "image": {
+    "asset": null,
+    "rightsStatus": "unverified",
+    "sourceIds": [
+      "priceList",
+      "brochure"
+    ],
+    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+  },
+  "sources": {
+    "priceList": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/media/2q0p3dpb/bang-gia-05_2026.pdf#page=2",
+      "checkedOn": "2026-12-09",
+      "scope": "Bảng giá toàn quốc tháng 05/2026, dòng 1.5G-CVT theo nhóm màu và quy cách xe."
+    },
+    "recentPrice": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/tin-tuc/thong-tin-bo-tro/xe-toyota-45596",
+      "checkedOn": "2026-12-09",
+      "scope": "Bảng giá tham khảo trong bài thông tin tháng 11/2026, xác nhận hai giá của Vios 1.5G CVT."
+    },
+    "brochure": {
+      "publisher": "Toyota Việt Nam",
+      "url": "https://www.toyota.com.vn/PDFs/7998F56DE52DEC3E2F464597F5EDF92D.pdf#page=8",
+      "checkedOn": "2026-12-09",
+      "scope": "Brochure Vios Việt Nam, cột 1.5G-CVT và thông số chuẩn hóa."
+    },
+    "dealer": {
+      "publisher": "Toyota Nankai Hải Phòng",
+      "url": "https://nankai.toyota.com.vn/products/model-vios",
+      "checkedOn": "2026-12-09",
+      "scope": "Danh mục của đại lý tại Hải Phòng, ghi năm sản xuất 2026 cho Vios 1.5G-CVT."
+    }
+  },
+  "issues": []
+}

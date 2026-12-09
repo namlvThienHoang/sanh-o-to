@@ -1,0 +1,129 @@
+{
+  "id": "honda-city-rs-ban-nang-cap-vn-01",
+  "market": "VN",
+  "make": "Honda",
+  "model": "City",
+  "version": "RS",
+  "group": "sedan",
+  "configuration": "City RS bản nâng cấp được Honda xác nhận bằng cấu hình dài 4.594 mm và công bố tháng 10/2026.",
+  "identitySourceIds": [
+    "product",
+    "launch"
+  ],
+  "modelYear": {
+    "status": "unknown",
+    "sourceIds": [
+      "product",
+      "launch"
+    ],
+    "note": "Honda nêu ngày ra mắt và ngày mở bán bản nâng cấp. Chưa thấy model year trong nguồn."
+  },
+  "price": {
+    "status": "verified",
+    "currency": "VND",
+    "min": 569000000,
+    "max": 577000000,
+    "sourceIds": [
+      "priceList",
+      "launch"
+    ],
+    "rangeReason": "exterior_color",
+    "note": "Trắng ngọc và Đỏ cao hơn 8.000.000 VND. Giá bán lẻ đề xuất đã gồm VAT."
+  },
+  "specifications": {
+    "powertrain": {
+      "status": "verified",
+      "value": "gasoline",
+      "sourceIds": [
+        "product",
+        "launch"
+      ]
+    },
+    "power": {
+      "status": "verified",
+      "value": 89,
+      "sourceIds": [
+        "product"
+      ],
+      "unit": "kW"
+    },
+    "displacement": {
+      "status": "verified",
+      "value": 1498,
+      "sourceIds": [
+        "product"
+      ],
+      "unit": "cm3"
+    },
+    "battery": {
+      "status": "not_applicable",
+      "sourceIds": [
+        "product",
+        "launch"
+      ]
+    },
+    "seats": {
+      "status": "verified",
+      "value": 5,
+      "sourceIds": [
+        "product"
+      ],
+      "unit": "seat"
+    },
+    "wheelbase": {
+      "status": "verified",
+      "value": 2600,
+      "sourceIds": [
+        "product"
+      ],
+      "unit": "mm"
+    }
+  },
+  "image": {
+    "asset": null,
+    "rightsStatus": "unverified",
+    "sourceIds": [
+      "product",
+      "launch"
+    ],
+    "note": "Nguồn có ảnh tham khảo. Chưa xác minh quyền tái sử dụng ảnh đúng cấu hình."
+  },
+  "sources": {
+    "product": {
+      "publisher": "Honda Việt Nam",
+      "url": "https://www.honda.com.vn/o-to/chi-tiet/2",
+      "checkedOn": "2026-12-09",
+      "scope": "Chi tiết City bản nâng cấp tại Việt Nam, bảng hai cột RS và L. RS dài 4.594 mm."
+    },
+    "launch": {
+      "publisher": "Honda Việt Nam",
+      "url": "https://www.honda.com.vn/o-to/su-kien/honda-viet-nam-chinh-thuc-ra-mat-honda-city-moi-dien-mao-the-thao-di-cung-trang-bi-tien-ich-hien-dai-chat-the-thao-net-ca-tinh",
+      "checkedOn": "2026-12-09",
+      "scope": "Thông cáo bản nâng cấp tháng 10/2026 và phạm vi phân phối toàn quốc từ 14/10/2026. Giá và phụ thu theo màu."
+    },
+    "priceList": {
+      "publisher": "Honda Việt Nam",
+      "url": "https://www.honda.com.vn/o-to/bang-gia-xe",
+      "checkedOn": "2026-12-09",
+      "scope": "Bảng giá chính thức tại Việt Nam, các màu ở hàng City RS."
+    },
+    "prior": {
+      "publisher": "Honda Việt Nam",
+      "url": "https://www.honda.com.vn/o-to/san-pham/honda-city/index.html",
+      "checkedOn": "2026-12-09",
+      "scope": "Trang City cấu hình trước nâng cấp, bảng G/L/RS và RS dài 4.589 mm trong bản đã kiểm tra."
+    }
+  },
+  "issues": [
+    {
+      "field": "identity",
+      "status": "resolved",
+      "sourceIds": [
+        "prior",
+        "product",
+        "launch"
+      ],
+      "note": "Đường dẫn trong thông cáo còn hiện cấu hình RS dài 4.589 mm. Trang chi tiết /o-to/chi-tiet/2 hiện RS dài 4.594 mm, khớp thay đổi tăng 5 mm và danh sách RS/L trong thông cáo."
+    }
+  ]
+}
