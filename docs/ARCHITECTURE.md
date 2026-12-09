@@ -32,10 +32,16 @@ API và công cụ EF ghi log ra console trên Windows local. Cấu hình tắt 
 
 Đo thời gian API riêng với thời gian giao diện hiển thị kết quả. Báo cáo cấu hình máy, số lượng hồ sơ và số request đồng thời khi công bố số đo.
 
+### Tích hợp Next.js ở Mốc 5
+
+Bốn route dựng HTML theo yêu cầu. Module server-only `web/lib/api.ts` đọc địa chỉ API từ `SANHOTO_API_URL`, lấy phản hồi mới với `cache: "no-store"` và giới hạn mỗi lần chờ ở 5 giây. Metadata và trang chi tiết dùng chung kết quả trong một request. Form tìm kiếm gửi GET, liên kết nhóm giữ từ khóa trong URL. Các trang dùng chung kiểu tóm tắt, thông số và hàm định dạng trong `web/lib/vehicles.ts`.
+
+Thanh chọn lưu tối đa hai ID và nhãn trong sessionStorage. Định dạng Mốc 1 được đọc theo chính ID cũ. API quyết định gợi ý thay thế. Trang gợi ý giữ cặp đã lưu, còn trang so sánh đã tải thành công đồng bộ hai vị trí theo URL. [Số đo local với tám hồ sơ](PROJECT_STATUS.md#mốc-5--tích-hợp-và-nghiệm-thu-local).
+
 ## Đề xuất
 
 Với API nghiệp vụ, chạy bản Release, khởi động và làm nóng trước khi đo. Ghi endpoint, kịch bản truy vấn, cỡ mẫu, p50 và p95. Mục tiêu đề xuất là p95 ≤ 300 ms. Với giao diện, đo từ thao tác tìm hoặc lọc đến khi kết quả xuất hiện, đồng thời ghi trình duyệt và kích thước màn hình.
 
 ## Cần xác minh
 
-Đo hiệu năng sau khi có API nghiệp vụ và tập dữ liệu đại diện. Kết quả HTTP của endpoint kiểm tra ở mốc 0 chỉ xác nhận nền tảng chạy local.
+Cần đo thêm với tập dữ liệu lớn đại diện và nhiều người dùng đồng thời. Kết quả HTTP của endpoint kiểm tra ở mốc 0 chỉ xác nhận nền tảng chạy local.

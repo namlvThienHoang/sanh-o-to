@@ -1,68 +1,76 @@
-export const groups = {
-  sedan: "Sedan",
-  suv: "SUV/Crossover",
-  mpv: "MPV",
-} as const;
-
+export const groups = { sedan: "Sedan", suv: "SUV/Crossover", mpv: "MPV" } as const;
 export type Group = keyof typeof groups;
-type Measurement = number | "unknown" | "na";
+type Status = "verified" | "unknown" | "not_applicable" | "conflict";
+type Evidence = { sourceIds: string[]; note?: string };
+type Fact<T> = Evidence & (
+  | { status: "verified"; value: T }
+  | { status: Exclude<Status, "verified"> }
+);
+type Price = Evidence & (
+  | { status: "verified"; min: number; max: number; rangeReason?: "exterior_color" }
+  | { status: "unknown" | "conflict" }
+);
+type Source = { publisher: string; url: string; checkedOn: string; scope: string };
 export type Vehicle = {
-  id: string;
-  make: string;
-  model: string;
-  version: string;
-  year: number;
-  group: Group;
-  image: string;
-  scene: string;
-  price: readonly [number, number?];
-  priceNote?: string;
-  powertrain: string;
-  power: Measurement;
-  displacement: Measurement;
-  battery: Measurement;
-  seats: number;
-  wheelbase: number;
+  id: string; market: "VN"; make: string; model: string; version: string; group: Group;
+  modelYear: Fact<number>; price: Price; image: { url: string; alt: string } | null;
+  sources: Record<string, Source>;
+};
+type Measurement = Fact<number> & {
+  unit?: "kW" | "cm3" | "kWh" | "seat" | "mm";
+  approximate?: true; original?: { value: number; unit: "PS" | "hp" }; basis?: "usable" | "gross";
+};
+export type Comparable = Vehicle & {
+  specifications: Record<"power" | "displacement" | "battery" | "seats" | "wheelbase", Measurement>
+    & { powertrain: Fact<"gasoline" | "diesel" | "electric"> };
+};
+export type Detail = Comparable & {
+  configuration: string; identitySourceIds: string[]; productionYear: Fact<number> | null;
+  imageEvidence: Evidence & { rightsStatus: "verified" | "unverified" };
 };
 
-// Fictional prototype values in VND, kW, cm³, kWh and mm.
-export const vehicles: Vehicle[] = [
-  { id: "mazda-3-premium-2025", make: "Mazda", model: "Mazda3", version: "1.5L Premium",
-    year: 2025, group: "sedan", image: "mazda3", scene: "Sedan đỏ trên cung đường miền núi",
-    price: [729000000, 739000000], priceNote: "Khoảng giá mẫu thay đổi theo màu sơn.",
-    powertrain: "Xăng", power: 82, displacement: 1496, battery: "na", seats: 5, wheelbase: 2725 },
-  { id: "mazda-cx5-signature-2025", make: "Mazda", model: "CX-5", version: "2.5L Signature Exclusive AWD",
-    year: 2025, group: "suv", image: "cx5", scene: "SUV xám trên đường ven biển",
-    price: [979000000], powertrain: "Xăng", power: 138, displacement: 2488, battery: "na", seats: 5, wheelbase: 2700 },
-  { id: "kia-carnival-signature-2025", make: "Kia", model: "Carnival", version: "2.2D Signature 7 chỗ",
-    year: 2025, group: "mpv", image: "carnival", scene: "MPV bạc bên công trình kiến trúc",
-    price: [1589000000], powertrain: "Diesel", power: 148, displacement: 2151, battery: "na", seats: 7, wheelbase: 3090 },
-  { id: "vinfast-vf8-plus-2025", make: "VinFast", model: "VF 8", version: "Plus",
-    year: 2025, group: "suv", image: "vf8", scene: "SUV điện xanh trên đường rừng",
-    price: [1199000000], powertrain: "Điện", power: 300, displacement: "na", battery: "unknown", seats: 5, wheelbase: 2950 },
-];
+export type CoverVehicle = Pick<Vehicle, "id" | "make" | "model" | "version" | "group" | "modelYear" | "image">;
 
-export const vehicleById = (id: string) => vehicles.find(vehicle => vehicle.id === id);
-export const nameOf = (v: Vehicle) => v.model.startsWith(v.make) ? v.model : `${v.make} ${v.model}`;
-export const detailUrl = (v: Vehicle) => `/xe/${v.id}`;
-export const compareUrl = (ids: string[]) => `/so-sanh?a=${ids[0]}&b=${ids[1]}`;
+export const nameOf = (v: Pick<Vehicle, "make" | "model">) => v.model.startsWith(v.make) ? v.model : `${v.make} ${v.model}`;
+export const detailUrl = (v: Pick<Vehicle, "id">) => `/xe/${encodeURIComponent(v.id)}`;
+export const compareUrl = (ids: string[]) => "/so-sanh?" + new URLSearchParams({ a: ids[0], b: ids[1] });
+export const legacyNames: Record<string, string> = {
+  "mazda-3-premium-2025": "Mazda3 1.5L Premium 2025",
+  "mazda-cx5-signature-2025": "Mazda CX-5 2.5L Signature Exclusive AWD 2025",
+  "kia-carnival-signature-2025": "Kia Carnival 2.2D Signature 7 chỗ 2025",
+  "vinfast-vf8-plus-2025": "VinFast VF 8 Plus 2025",
+};
+
 const number = new Intl.NumberFormat("vi-VN");
-export function priceValue(v: Vehicle) {
-  return v.price.map(value => number.format(value! / 1_000_000)).join("–");
+const states = { unknown: "Chưa có dữ liệu", not_applicable: "Không áp dụng", conflict: "Chờ xác minh" };
+export function yearValue(year: Fact<number> | null) {
+  return year?.status === "verified" ? String(year.value) : states[year?.status ?? "unknown"];
 }
-function measure(value: Measurement, unit: string) {
-  if (value === "unknown") return "Chưa có dữ liệu";
-  if (value === "na") return "Không áp dụng";
-  return `${number.format(value)} ${unit}`;
+export function priceValue({ price }: Vehicle) {
+  if (price.status !== "verified") return states[price.status];
+  const min = number.format(price.min / 1_000_000);
+  return price.min === price.max ? min + " triệu đồng" :
+    min + "–" + number.format(price.max / 1_000_000) + " triệu đồng theo màu";
 }
-export const specifications: { label: string; value: (v: Vehicle) => string }[] = [
-  { label: "Giá tham khảo", value: v => priceValue(v) + " triệu đồng" },
-  { label: "Nhóm xe", value: v => groups[v.group] },
-  { label: "Đời xe", value: v => String(v.year) },
-  { label: "Số chỗ ngồi", value: v => measure(v.seats, "chỗ") },
-  { label: "Loại động cơ", value: v => v.powertrain },
-  { label: "Công suất", value: v => measure(v.power, "kW") },
-  { label: "Dung tích động cơ", value: v => measure(v.displacement, "cm³") },
-  { label: "Dung lượng pin", value: v => measure(v.battery, "kWh") },
-  { label: "Chiều dài cơ sở", value: v => measure(v.wheelbase, "mm") },
-];
+const units = { kW: "kW", cm3: "cm³", kWh: "kWh", seat: "chỗ", mm: "mm" };
+function measure(m: Measurement) {
+  if (m.status !== "verified") return states[m.status];
+  const basis = m.basis === "usable" ? " khả dụng" : m.basis === "gross" ? " tổng" : "";
+  const original = m.original ? ` (${number.format(m.original.value)} ${m.original.unit})` : "";
+  return (m.approximate ? "≈ " : "") + number.format(m.value) + " " + (m.unit ? units[m.unit] : "") + basis + original;
+}
+const engines = { gasoline: "Xăng", diesel: "Diesel", electric: "Điện" };
+export function specificationRows(car: Comparable) {
+  const s = car.specifications;
+  return [
+    { key: "gia", label: "Giá tham khảo", value: priceValue(car), ids: car.price.sourceIds },
+    { key: "nhom", label: "Nhóm xe", value: groups[car.group], ids: [] },
+    { key: "doi-xe", label: "Đời xe", value: yearValue(car.modelYear), ids: car.modelYear.sourceIds },
+    { key: "so-cho", label: "Số chỗ ngồi", value: measure(s.seats), ids: s.seats.sourceIds },
+    { key: "dong-co", label: "Loại động cơ", value: s.powertrain.status === "verified" ? engines[s.powertrain.value] : states[s.powertrain.status], ids: s.powertrain.sourceIds },
+    { key: "cong-suat", label: "Công suất", value: measure(s.power), ids: s.power.sourceIds },
+    { key: "dung-tich", label: "Dung tích động cơ", value: measure(s.displacement), ids: s.displacement.sourceIds },
+    { key: "pin", label: "Dung lượng pin", value: measure(s.battery), ids: s.battery.sourceIds },
+    { key: "chieu-dai-co-so", label: "Chiều dài cơ sở", value: measure(s.wheelbase), ids: s.wheelbase.sourceIds },
+  ];
+}

@@ -19,6 +19,12 @@ Trang chủ đặt ô tìm và ba liên kết nhóm cạnh ảnh bìa trên desk
 
 Danh mục và chi tiết cùng hiển thị thanh lựa chọn, tên xe và nút bỏ từng xe. Bảng so sánh dùng hai cột xe rộng bằng nhau, hàng giá ở đầu và đơn vị ngay cạnh giá trị. Ở 390 px, cả ba cột cùng hiện trong khung nhìn. Vùng bảng cuộn riêng khi bề rộng khả dụng dưới 330 px. [Ảnh và kết quả kiểm tra](PROJECT_STATUS.md#ảnh-nghiệm-thu).
 
+## Giao diện tích hợp Mốc 5
+
+Vùng ảnh giữ tỷ lệ của từng màn hình. Hồ sơ thiếu ảnh dùng tên mẫu bằng chữ serif nghiêng trên nền nhạt theo nhóm xe và nhãn “Chưa có ảnh”. Bìa cho phép chuyển qua tám hồ sơ. Trang chi tiết ghi tình trạng quyền ảnh, giá, năm sản xuất và nguồn áp dụng. Các số dẫn nguồn trong hồ sơ đưa tới tài liệu, phạm vi và ngày kiểm tra. Trong bảng so sánh, chọn giá trị có gạch chân để mở đúng trường trong hồ sơ.
+
+Trang gợi ý đặt cấu hình cũ và liên kết đến cấu hình hiện hành trong từng ô A/B. Người dùng mở cặp bằng một lần xác nhận. Nếu hai vị trí dẫn tới cùng hồ sơ, nút xác nhận bị khóa và có đường về danh mục. [Ảnh nghiệm thu Mốc 5](PROJECT_STATUS.md#ảnh-nghiệm-thu-mốc-5).
+
 ## Đề xuất
 
 Khi bổ sung hồ sơ thật, thử lại bảng với tên mẫu và phiên bản dài hơn bộ mẫu hiện tại.

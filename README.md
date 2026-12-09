@@ -1,22 +1,35 @@
 # Sảnh Ô tô
 
-Website tiếng Việt để khám phá các mẫu ô tô phổ biến tại Việt Nam. Prototype Mốc 1 gồm trang chủ, danh mục, hồ sơ xe và bảng so sánh hai xe. Cả bốn màn hình chạy bằng dữ liệu mẫu trong frontend.
+Website tiếng Việt để khám phá và so sánh các mẫu ô tô tại Việt Nam. Bốn màn hình đọc hồ sơ qua Next.js → API .NET → PostgreSQL. Bộ JSON chuẩn có tám cấu hình.
 
-## Chạy prototype Mốc 1 trên Windows
+## Chạy Mốc 5 trên Windows
 
-Từ thư mục gốc, chạy ba lệnh sau rồi mở [Sảnh Ô tô](http://127.0.0.1:3000/). Frontend tự phục vụ dữ liệu mẫu, ảnh và phông chữ.
+1. Thiết lập PostgreSQL 18, build API Release, migrate và nhập dữ liệu theo các mục backend bên dưới.
+2. Trong cửa sổ PowerShell có cấu hình kết nối, chạy API ở cổng 5160.
 
-```powershell
-npm.cmd --prefix web ci
-npm.cmd --prefix web run build
-npm.cmd --prefix web run start -- --hostname 127.0.0.1
-```
+   ```powershell
+   dotnet run --project api/SanhOto.Api -c Release --no-build --launch-profile http
+   ```
+
+3. Từ thư mục gốc trong cửa sổ PowerShell thứ hai, kiểm tra kết nối và khởi động frontend production.
+
+   ```powershell
+   curl.exe --fail http://127.0.0.1:5160/health/db
+   $env:SANHOTO_API_URL = 'http://127.0.0.1:5160'
+   npm.cmd --prefix web ci
+   npm.cmd --prefix web run build
+   npm.cmd --prefix web run start -- --hostname 127.0.0.1 --port 3000
+   ```
+
+`SANHOTO_API_URL` là địa chỉ gốc của API mà tiến trình Next.js sử dụng ở runtime. Mặc định là `http://127.0.0.1:5160`. Có thể đặt `SANHOTO_API_URL=http://127.0.0.1:5160` trong `web/.env.local` rồi khởi động lại Next.js. Chuỗi kết nối PostgreSQL chỉ đặt cho backend.
+
+Mở [trang chủ](http://127.0.0.1:3000/), [danh mục](http://127.0.0.1:3000/danh-muc) hoặc [bảng Xpander và VF 8](http://127.0.0.1:3000/so-sanh?a=mitsubishi-new-xpander-at-premium-my27-vn&b=vinfast-vf8-the-he-moi-comfort-vn-01). Nếu giao diện báo lỗi tải, kiểm tra tiến trình API và `/health/db`, sau đó chọn **Thử lại** trên trang đang mở.
 
 ## Công cụ
 
 - Git, Node.js **24 LTS** và npm **11**. Phiên bản dùng trong mốc là Node.js **24.19.0** và npm **11.17.0**.
 - .NET SDK **10.0.401**, được khóa trong `global.json`.
-- PostgreSQL **18.x** cho API hồ sơ xe và tác vụ nhập. Prototype và endpoint `/health` có thể chạy trước khi cài PostgreSQL. [Bộ cài PostgreSQL cho Windows](https://www.postgresql.org/download/windows/).
+- PostgreSQL **18.x** cho API hồ sơ xe và tác vụ nhập. Endpoint `/health` có thể chạy trước khi cài PostgreSQL. [Bộ cài PostgreSQL cho Windows](https://www.postgresql.org/download/windows/).
 
 Các lệnh sau dùng PowerShell từ thư mục gốc, trừ khi có chỉ dẫn khác.
 

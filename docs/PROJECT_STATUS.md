@@ -2,6 +2,63 @@
 
 Cập nhật ngày 09/12/2026.
 
+## Mốc 5 · Tích hợp và nghiệm thu local
+
+Ngày 09/12/2026, nghiệm thu trên Windows với backend `be73750` và giao diện gốc `21f3662`. Cây làm việc sạch trước khi tích hợp. Bốn route Next.js đã chuyển sang đọc API phía server. [Chạy frontend và backend](../README.md#chạy-mốc-5-trên-windows) · [Trang chủ local](http://127.0.0.1:3000/) · [Mở bảng Xpander–VF 8](http://127.0.0.1:3000/so-sanh?a=mitsubishi-new-xpander-at-premium-my27-vn&b=vinfast-vf8-the-he-moi-comfort-vn-01).
+
+### Build và dữ liệu
+
+- `node data/validate-vehicles.mjs` đạt 8/8. Build `dotnet build SanhOto.slnx -c Release --no-restore` bằng SDK 10.0.401 đạt 0 cảnh báo, 0 lỗi. API chạy từ binary Release với môi trường Production trên loopback cổng 5160.
+- PostgreSQL 18.7 chạy riêng trên `127.0.0.1:55435`. Áp dụng migration Mốc 4 và nhập tám JSON chuẩn vào database `sanh_o_to`. Lần nhập trả `{"created":8,"updated":0,"unchanged":0}`. Kiểm tra kho rỗng bằng database `sanh_m5_empty` đã migrate riêng. Cuối lượt, API phục vụ lại tám hồ sơ và `/health/db` trả `ok`.
+- Node.js 24.19.0, npm 11.17.0 và cây package theo lockfile. `npm.cmd --prefix web run build` đạt biên dịch và TypeScript với Next.js 16.5.1. Cả bốn route là dynamic. Nghiệm thu bằng `next start` trên cổng 3000.
+
+### Các luồng đã kiểm tra trên Chrome
+
+| Luồng | Kết quả quan sát |
+| --- | --- |
+| Tìm và lọc | Từ trang chủ gửi `MAZDA` bằng Enter được hai xe. Chọn SUV/Crossover giữ từ khóa và còn CX-5. Danh mục đủ tám hồ sơ, Sedan/SUV/MPV lần lượt 3/2/3. Đạt `cx 5`, `vinfast vf8`, từ khóa vô nghiệm, từ khóa lặp và nhóm sai. |
+| Chi tiết và nguồn | Mở đủ tám URL thật. Đối chiếu chữ hiển thị của ba giá đơn, bốn khoảng giá theo màu, một giá chờ xác minh và URL các tài liệu nguồn với JSON. Xpander ghi đời 2027 và sản xuất 2026 riêng. Vios giữ phạm vi Toyota Nankai Hải Phòng. Bấm giá trị công suất Xpander và pin VF 8 ở bảng để đến đúng trường, rồi đến đúng nguồn. |
+| Cặp xe thật | Mở Xpander–VF 8 theo cả hai thứ tự, tải lại và mở trong hai phiên mới. Chỗ trống dung tích Xpander hiện “Chưa có dữ liệu”, VF 8 hiện “Không áp dụng”. Giữ ≈ 77,2 kW (105 PS) và 60,13 kWh khả dụng. |
+| URL mẫu | Mở cả bốn URL chi tiết cũ. Từng trang giữ URL, giải thích và đưa liên kết đúng phiên bản. Thử từng ID cũ ở cả A và B, hai ID cũ trong một cặp, một ID lạ và hai ứng viên trùng ID theo hai thứ tự. Cặp trùng khóa nút xác nhận. Kho rỗng hiện lý do khi thiếu hồ sơ gợi ý. |
+| Lựa chọn trong phiên | Nạp giá trị sessionStorage dạng Mốc 1 cho CX-5 Signature AWD và VF 8 Plus. Tên phiên bản cũ còn trên thanh chọn. Mở gợi ý, quay lại và về danh mục giữ nguyên giá trị đã lưu. Chọn “Mở cặp thay thế” mới mở URL hai ID thật và lưu đúng A/B. |
+| Lỗi và thử lại | Thử chi tiết ID lạ, URL so sánh thiếu, lặp A/B, trống, sai cú pháp, trùng ID. Danh mục trên kho rỗng có thông báo riêng. Dừng tiến trình API rồi mở cả bốn màn hình trong bốn tab. Mỗi tab báo lỗi tải và có “Thử lại”. Bật lại API, bấm từng liên kết và xác nhận đúng nội dung, kể cả từ khóa, nhóm và cặp trên URL. |
+| Bàn phím và tài nguyên | Tab → liên kết bỏ qua điều hướng → ô tìm. Enter gửi tìm kiếm, Space chọn xe ở danh mục và chi tiết, Enter mở bảng, Tab từ vùng bảng đến liên kết hồ sơ đầu. Trong các ca nghiệm thu, 0 request ảnh xe khi `image: null`, 0 lỗi JavaScript. Đối chiếu trong Chrome xác nhận trình duyệt chỉ gọi Next.js để lấy hồ sơ. |
+
+### Ảnh nghiệm thu Mốc 5
+
+Ảnh toàn trang từ Chrome headless 158.0.8127.108, DPR 1. Đã xem cả hai kích thước, căn lại liên kết đầu cột cho tên xe hai dòng trên mobile, gắn liên kết nguồn trực tiếp vào giá trị để tránh ký hiệu rơi xuống dòng và gộp nhà xuất bản bị lặp ở năm sản xuất. Đã build, chụp và xem lại tám ảnh cuối. Cả bốn màn hình vừa chiều ngang khung nhìn.
+
+| Màn hình | 1440 × 900 | 390 × 844 |
+| --- | --- | --- |
+| Trang chủ | [Desktop](screenshots/moc-5/trang-chu-1440.png) | [Mobile](screenshots/moc-5/trang-chu-390.png) |
+| Danh mục | [Desktop](screenshots/moc-5/danh-muc-1440.png) | [Mobile](screenshots/moc-5/danh-muc-390.png) |
+| Chi tiết Xpander | [Desktop](screenshots/moc-5/chi-tiet-1440.png) | [Mobile](screenshots/moc-5/chi-tiet-390.png) |
+| So sánh Xpander–VF 8 | [Desktop](screenshots/moc-5/so-sanh-1440.png) | [Mobile](screenshots/moc-5/so-sanh-390.png) |
+
+### Đường cơ sở hiệu năng với tám hồ sơ
+
+Máy Windows 10 Pro 10.0.19045, Intel Core i5-4460S 2,90 GHz, 4 bộ xử lý logic, RAM hệ điều hành nhìn thấy 15,91 GiB. API, database, Next.js và Chrome cùng máy. Hai phép đo chạy riêng. Phân vị lấy mẫu thứ `ceil(p × n)` sau khi sắp xếp.
+
+**HTTP API**. Client Node.js gọi loopback trực tiếp, lần lượt qua bốn endpoint. Làm nóng 20 lần mỗi endpoint, sau đó ghi 200 lần mỗi endpoint, mức đồng thời 1. Thời gian từ trước `fetch` đến khi nhận hết body, kiểm tra HTTP 200 và kết quả sau mỗi lượt.
+
+| Kịch bản | p50 (ms) | p95 (ms) |
+| --- | ---: | ---: |
+| Danh mục 8 hồ sơ | 15,37 | 17,39 |
+| Danh mục `q=mazda&nhom=suv` | 15,21 | 17,86 |
+| Chi tiết Xpander | 15,31 | 17,08 |
+| So sánh Xpander–VF 8 | 15,65 | 17,78 |
+
+**Giao diện**. Chrome headless 1440 × 900, một tab, mức đồng thời 1, tài nguyên trình duyệt được dùng lại. Mỗi chu kỳ bắt đầu ở danh mục, gửi `mazda` bằng Enter, sau đó bấm SUV/Crossover. Làm nóng 5 chu kỳ, ghi 40 chu kỳ. Bắt đầu tại sự kiện keydown hoặc click. Dừng ở callback khung hình kế tiếp sau khi quan sát đúng URL, đúng số thẻ và tên thẻ đầu nằm trong khung nhìn. Phép đo bao gồm điều hướng, đọc dữ liệu và hiển thị. Sai số phụ thuộc nhịp vẽ của trình duyệt.
+
+| Từ thao tác đến kết quả | p50 (ms) | p95 (ms) |
+| --- | ---: | ---: |
+| Enter tìm Mazda → hai hồ sơ | 84,60 | 116,70 |
+| Bấm SUV/Crossover → một CX-5 | 41,90 | 56,30 |
+
+Các số liệu trên chỉ đại diện cho tám hồ sơ thật ở local, sau làm nóng. Chưa đo dữ liệu lớn, nhiều người đồng thời, máy chủ từ xa hoặc mạng di động.
+
+**Còn cần xác minh.** Điện thoại cảm ứng thật, Safari/iOS và trình đọc màn hình. Về dữ liệu, giá Carnival, đời xe của bảy cấu hình, dung tích Xpander MY27 và quyền tái sử dụng ảnh của tám hồ sơ tiếp tục chờ bằng chứng.
+
 ## Mốc 4 · PostgreSQL, nhập dữ liệu và API đọc
 
 Đã triển khai backend Windows theo [hợp đồng Mốc 3](DATA_CONTRACT.md) tại `591852d`. Migration `20261209025428_CreateVehicles` tạo bảng hồ sơ. Tác vụ nhập và ba tuyến đọc dùng project ASP.NET Core và cấu hình kết nối PostgreSQL hiện có. [Thiết kế lưu trữ](ARCHITECTURE.md#lưu-trữ-và-api-đọc-mốc-4) · [Lệnh chạy Windows](../README.md#thiết-lập-backend-mốc-4-trên-windows).
@@ -125,4 +182,4 @@ Chạy Chrome headless 158.0.8127.108 trên Windows với Playwright. Hai khung 
 
 ## Mốc kế tiếp
 
-Tích hợp frontend với API và nghiệm thu lại luồng danh mục, chi tiết, so sánh, xác nhận thay thế ID cũ và trạng thái ảnh trống trên desktop/mobile. Đo riêng hiệu năng API và thời gian phản hồi giao diện với tập dữ liệu đại diện. [Tiêu chí nghiệm thu](DATA_CONTRACT.md#tiêu-chí-nghiệm-thu-khi-triển-khai).
+Chủ dự án review giao diện Mốc 5 trên local và đối chiếu các mục còn cần xác minh. Bộ ảnh và đường cơ sở ở đầu tài liệu dùng để so sánh khi có thêm dữ liệu hoặc thay đổi giao diện.

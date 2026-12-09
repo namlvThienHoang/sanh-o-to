@@ -16,7 +16,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip" href="#noi-dung">Đến nội dung chính</a>
         <Header/>
         {children}
-        <footer className="frame site-footer"><span className="footer-brand"><Mark/> Sảnh Ô tô</span><span>Dữ liệu mẫu · Ảnh xe minh họa</span></footer>
+        <footer className="frame site-footer"><span className="footer-brand"><Mark/> Sảnh Ô tô</span><span>Hồ sơ xe · Thị trường Việt Nam</span></footer>
       </body>
     </html>
   );

@@ -1,10 +1,16 @@
 import Link from "next/link";
-import { detailUrl, groups, nameOf, priceValue, type Vehicle } from "../lib/vehicles";
+import { detailUrl, groups, nameOf, priceValue, type Vehicle, type CoverVehicle } from "../lib/vehicles";
 import { Icon } from "./icons";
 import { ToggleVehicle } from "./selection";
 
-export function Photo({ car, priority = false }: { car: Vehicle; priority?: boolean }) {
-  return <img className="vehicle-photo" src={`/images/${car.image}.webp`} width="1200" height="800" fetchPriority={priority ? "high" : "auto"} loading={priority ? "eager" : "lazy"} alt={`Ảnh minh họa ${nameOf(car)}. ${car.scene}.`}/>;
+export const choiceOf = (car: Vehicle) => ({ id: car.id, label: nameOf(car) + " " + car.version });
+
+export function Photo({ car, priority = false }: { car: Pick<CoverVehicle, "image" | "group" | "model">; priority?: boolean }) {
+  if (!car.image) return <div className={`vehicle-photo photo-empty tone-${car.group}`}>
+    <span className="specimen" aria-hidden="true">{car.model}</span>
+    <span className="photo-status">Chưa có ảnh</span>
+  </div>;
+  return <img className="vehicle-photo" src={car.image.url} width="1200" height="800" fetchPriority={priority ? "high" : "auto"} loading={priority ? "eager" : "lazy"} alt={car.image.alt}/>;
 }
 export function Search({ value = "", group }: { value?: string; group?: string }) {
   return <form className="search" action="/danh-muc" role="search">
@@ -19,11 +25,11 @@ export function VehicleCard({ car, select = false }: { car: Vehicle; select?: bo
     <Link className="card-link" href={detailUrl(car)}>
       <div className="card-photo"><Photo car={car}/><span className="photo-tag">{groups[car.group]}</span></div>
       <div className="card-info">
-        <div className="card-meta"><span>{car.make}</span><i/> {car.year}</div>
+        <div className="card-meta"><span>{car.make}</span>{car.modelYear.status === "verified" && <><i/> Đời {car.modelYear.value}</>}</div>
         <div className="card-title"><h3>{nameOf(car)}</h3><Icon name="up"/></div>
         <p>{car.version}</p>
       </div>
     </Link>
-    {select && <div className="card-action"><span>{priceValue(car)} triệu đồng</span><ToggleVehicle car={car} compact/></div>}
+    {select && <div className="card-action"><span>{priceValue(car)}</span><ToggleVehicle car={choiceOf(car)} compact/></div>}
   </article>;
 }

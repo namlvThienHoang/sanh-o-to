@@ -235,3 +235,62 @@ tbody tr:nth-child(odd) { background: #f1efe9; }
   .comparison .section-heading h1 { margin: 9px 0 15px; }
   .table-scroll table { min-width: 330px; }
 }
+
+/* Editorial plates occupy the same frame as licensed vehicle photography. */
+.photo-empty {
+  --plate: #e4e6de; --letter: #53624f;
+  display: grid; place-items: center; position: relative; isolation: isolate;
+  background: linear-gradient(145deg, #ffffff47 15%, transparent 60%), var(--plate);
+  color: var(--letter); container-type: inline-size;
+}
+.tone-suv { --plate: #dee7e6; --letter: #405c60; }
+.tone-mpv { --plate: #eae1d6; --letter: #765c48; }
+.photo-empty::before, .photo-empty::after {
+  content: ""; position: absolute; inset: 10% 6%; border-block: 1px solid currentColor; opacity: .20;
+  pointer-events: none;
+}
+.photo-empty::after { inset: 6% 9%; border-block: 0; border-inline: 1px solid currentColor; }
+.specimen { font: italic 500 clamp(16px, 12cqw, 110px)/1 var(--serif); letter-spacing: -.045em; }
+.photo-status {
+  position: absolute; top: 12%; right: 10%; font-size: 11px; font-weight: 600; letter-spacing: .06em;
+}
+.cover:has(.photo-empty) { color: var(--ink); }
+.cover:has(.photo-empty) .cover-shade { display: none; }
+.cover:has(.photo-empty) .photo-empty { position: absolute; inset: 0; padding-bottom: 55px; }
+.cover:has(.photo-empty) .cover-caption, .cover:has(.photo-empty) .cover-controls {
+  background: var(--paper); bottom: 0; padding: 12px 16px;
+}
+.cover:has(.photo-empty) .cover-caption { left: 0; right: 0; padding-right: 150px; border-top: 1px solid var(--rule); }
+.cover:has(.photo-empty) .cover-caption .kicker { color: var(--accent); }
+.cover:has(.photo-empty) .cover-controls { right: 0; }
+.cover:has(.photo-empty) .cover-controls button { background: transparent; border-color: #aaa8a0; }
+.cover:has(.photo-empty) .cover-controls button:hover { background: #e8e5dd; }
+.detail-photo .photo-status { font-size: 13px; }
+.configuration { color: var(--muted); margin-top: 12px; }
+.refs { font: 600 11px/1.2 "Segoe UI", sans-serif; color: var(--accent); }
+.refs a { display: inline-block; text-decoration: underline; padding: 2px 3px; }
+.detail-specs dd { text-align: right; max-width: 67%; }
+.detail-specs dd small { display: block; color: var(--muted); font-weight: 400; }
+.sources ol { list-style: decimal; padding-left: 24px; }
+.sources li { padding: 0 0 14px 5px; margin-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.sources li:target, .detail-specs dl>div:target, .price:target { background: #f1eade; }
+.sources li a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); text-decoration: underline; }
+.sources li p { margin: 4px 0; }
+.sources small { color: var(--muted); }
+.review-slots { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin-bottom: 20px; }
+.review-slot { border-top: 1px solid var(--rule); padding-top: 12px; overflow-wrap: anywhere; }
+.review-slot h2 { font-size: 28px; margin-bottom: 10px; }
+.legacy-notice { max-width: 65ch; }
+.legacy-notice p { margin-bottom: 8px; }
+.review-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+@media(max-width:720px) {
+  .cover:has(.photo-empty) .cover-caption { padding: 9px 10px; }
+  .cover:has(.photo-empty) .cover-controls { top: 0; bottom: auto; padding: 4px; background: transparent; }
+  .cover:has(.photo-empty) .photo-status { top: 12px; left: 12px; right: auto; }
+  .compare-photo .photo-status { font-size: 9px; top: auto; bottom: 12%; }
+  .review-slots { grid-template-columns: 1fr; }
+  .car-heading strong { overflow-wrap: anywhere; min-height: 2.36em; }
+}
+.detail-hero figcaption { font-size: 13px; color: var(--muted); margin-top: 7px; }
+.value-source { text-decoration: underline dotted #9d9991; text-underline-offset: 4px; }
+.value-source:hover { color: var(--accent); text-decoration-style: solid; }
