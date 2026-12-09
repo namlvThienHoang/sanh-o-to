@@ -2,6 +2,36 @@
 
 Cập nhật ngày 09/12/2026.
 
+## Mốc 4 · PostgreSQL, nhập dữ liệu và API đọc
+
+Đã triển khai backend Windows theo [hợp đồng Mốc 3](DATA_CONTRACT.md) tại `591852d`. Migration `20261209025428_CreateVehicles` tạo bảng hồ sơ. Tác vụ nhập và ba tuyến đọc dùng project ASP.NET Core và cấu hình kết nối PostgreSQL hiện có. [Thiết kế lưu trữ](ARCHITECTURE.md#lưu-trữ-và-api-đọc-mốc-4) · [Lệnh chạy Windows](../README.md#thiết-lập-backend-mốc-4-trên-windows).
+
+### Migration và nhập trên PostgreSQL local
+
+- Chạy validator bằng Node.js 24.19.0, đạt cả 8 JSON. Khôi phục `dotnet-ef` 10.0.16 và build Release bằng .NET SDK 10.0.401, 0 cảnh báo và 0 lỗi.
+- Áp dụng migration thành công lên database thử nghiệm rỗng trên PostgreSQL 18.7, cổng loopback 55432. Lần đầu Npgsql ghi log vì truy vấn bảng lịch sử khi bảng chưa tồn tại, sau đó tạo bảng, áp dụng migration và thoát mã 0. EF Core xác nhận model khớp migration.
+- Hai lượt nhập bộ chuẩn trên database rỗng cho kết quả sau.
+
+| Lượt | Đầu ra | Đối chiếu PostgreSQL |
+| --- | --- | --- |
+| Nhập lần đầu | `{"created":8,"updated":0,"unchanged":0}` | 8 hàng, gồm 3 Sedan, 2 SUV/Crossover và 3 MPV. |
+| Nhập lại cùng bộ | `{"created":0,"updated":0,"unchanged":8}` | 8 hàng, toàn bộ nội dung và khóa chuẩn hóa trùng với lượt đầu. |
+
+Các lô thử sai tham chiếu nguồn, trùng ID, cận giá đảo và đổi đời đã xác minh trên ID cũ đều trả mã thoát 1. Một trigger tạm gây lỗi khi ghi hồ sơ Vios trong lô cập nhật hai xe và xác nhận giao dịch lùi toàn bộ. So sánh tất cả hàng trong PostgreSQL và gọi lại HTTP cho hồ sơ thử sau lỗi. Lô con hợp lệ trả `{"created":0,"updated":2,"unchanged":0}`, vẫn có 8 hồ sơ, trả `productionYear: null` cho hồ sơ đã bỏ trường và giữ hồ sơ vắng trong lô. Đã nhập lại bộ chuẩn sau thử nghiệm.
+
+Dữ liệu thử bổ sung dung tích đã xác minh cho Xpander cập nhật đúng ID hiện có. Dữ liệu thử cho đời khác tạo ID mới và cả hai URL chi tiết trả đúng hồ sơ. Sau khi hoàn tất các ca thử, kho thử nghiệm đã trở về đúng 8 hồ sơ từ bộ chuẩn.
+
+### Ca HTTP đã chạy
+
+| Nhóm kiểm tra | Kết quả quan sát |
+| --- | --- |
+| `/health` và `/health/db` | `/health` trả `200 ok`. `/health/db` trả `200 ok` khi kết nối thật, `503 not_configured` khi thiếu cấu hình và `503 unavailable` khi dùng cổng không có máy chủ. |
+| Danh mục | Kho rỗng trả `items: []` và `total: 0`. Sau nhập trả đủ 8 theo thứ tự ổn định, nhóm Sedan/SUV/MPV lần lượt 3/2/3. Đạt `MAZDA`, từ khóa có dấu, `cx 5`, `vinfast vf8`, `q=mazda&nhom=suv`, tìm vô nghiệm, từ khóa rỗng sau chuẩn hóa và bỏ tham số lặp hoặc nhóm sai. |
+| Chi tiết | Đối chiếu 8 phản hồi HTTP 200 với JSON nguồn. Carnival giữ `conflict`, bỏ hai cận và trả hai quan sát 1.569.000.000 và 1.409.000.000 VND. Xpander giữ MY 2027 và năm sản xuất 2026 ở hai trường, 77,2 kW xấp xỉ từ 105 PS, dung tích `unknown`. VF 8 giữ pin khả dụng 60,13 kWh (`usable`), dung tích `not_applicable`. Vios giữ phạm vi Toyota Nankai. Cả 8 ảnh trả `null`. |
+| URL chi tiết | Cả 4 ID cũ trả `200 legacy` với lý do và gợi ý đúng. Database rỗng trả `replacement: null`. ID lạ trả `404 not_found`. ID mã hóa trong URL được giải mã một lần khi tra và khi trả `requestedId`. |
+| So sánh | Xpander/VF 8 trả `200 ready` theo đúng A/B, kể cả sau khi đảo hoặc gọi lại. Đạt ca ID cũ ở A, ở B và cả hai ô. Giữ riêng gợi ý trong `needs_confirmation`, kể cả khi hai ứng viên cùng ID. ID lạ hoặc thiếu hồ sơ thay thế trả `unavailable` và giữ hai ô. |
+| Tham số so sánh | Thiếu, lặp ở A hoặc B, rỗng, sai cú pháp và trùng ID đều trả HTTP 400, với `invalid_pair` và đúng mã lý do. |
+
 ## Mốc 3 · Hợp đồng dữ liệu
 
 Đã ghi [hợp đồng dữ liệu](DATA_CONTRACT.md) dựa trên commit Mốc 2 `3ba1fe6`, các kiểu và luồng frontend hiện tại. Hợp đồng mô tả dữ liệu trả cho danh mục, chi tiết, so sánh, các trạng thái theo từng giá trị và cách gắn nguồn. Giá dùng số nguyên VND. Đời xe và năm sản xuất theo phạm vi có trường riêng. Ảnh thiếu quyền tái sử dụng xuất dưới dạng rỗng.
@@ -79,9 +109,9 @@ Chạy Chrome headless 158.0.8127.108 trên Windows với Playwright. Hai khung 
 | Frontend | Next.js 16.5.1, React và React DOM 19.3.1, Tailwind CSS và plugin PostCSS 4.3.5, PostCSS 8.5.34, TypeScript 5.9.3 |
 | API | `net10.0`, EF Core và EF Core Design 10.0.16, Npgsql EF Core provider 10.0.4 |
 | Công cụ EF local | dotnet-ef 10.0.16 trong manifest gốc |
-| PostgreSQL | Dòng mục tiêu 18.x. Phiên bản máy chủ chưa xác minh. |
+| PostgreSQL | Dòng mục tiêu 18.x. Mốc 4 xác minh bằng PostgreSQL 18.7 trên Windows. |
 
-## Kiểm tra thực tế
+## Kiểm tra thực tế của Mốc 0
 
 | Lệnh hoặc thao tác đã chạy | Kết quả |
 | --- | --- |
@@ -93,11 +123,6 @@ Chạy Chrome headless 158.0.8127.108 trên Windows với Playwright. Hai khung 
 | Chạy DLL Release và kiểm tra qua HTTP | `GET /health` trả 200 và `{"status":"ok"}`. `GET /health/db` trả 503 và `{"status":"not_configured"}` khi thiếu cấu hình. |
 | `dotnet run --project api/SanhOto.Api -c Release --no-build --launch-profile http` với cấu hình mẫu | `GET /health` trả 200. `GET /health/db` trả 503 và `{"status":"unavailable"}` khi chưa có máy chủ ở cổng 5432. |
 
-## Chưa xác minh
-
-- Kết nối thành công đến PostgreSQL 18.x. Máy kiểm tra chưa thấy dịch vụ PostgreSQL, lệnh `psql` trong PATH hay tiến trình lắng nghe cổng 5432. Docker CLI có sẵn, engine chưa chạy. Sau khi có PostgreSQL local, cấu hình và gọi lại `/health/db` theo [README](../README.md#kiểm-tra-postgresql-khi-đã-có-máy-chủ-18x).
-- Đo hiệu năng API nghiệp vụ chờ mốc có endpoint và dữ liệu đại diện.
-
 ## Mốc kế tiếp
 
-Triển khai lưu trữ PostgreSQL, tác vụ nhập dữ liệu và API nghiệp vụ theo hợp đồng Mốc 3. Dùng các ca nhập lại, giá và thông số có trạng thái, nguồn, danh mục và URL A/B làm cơ sở nghiệm thu khi nối frontend. [Tiêu chí nghiệm thu khi triển khai](DATA_CONTRACT.md#tiêu-chí-nghiệm-thu-khi-triển-khai).
+Tích hợp frontend với API và nghiệm thu lại luồng danh mục, chi tiết, so sánh, xác nhận thay thế ID cũ và trạng thái ảnh trống trên desktop/mobile. Đo riêng hiệu năng API và thời gian phản hồi giao diện với tập dữ liệu đại diện. [Tiêu chí nghiệm thu](DATA_CONTRACT.md#tiêu-chí-nghiệm-thu-khi-triển-khai).

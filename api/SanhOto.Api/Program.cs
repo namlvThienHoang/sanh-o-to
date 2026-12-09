@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 
-var builder = WebApplication.CreateBuilder(args);
+var importing = args is ["import-vehicles", ..];
+var builder = WebApplication.CreateBuilder(importing ? [] : args);
 var connectionString = builder.Configuration.GetConnectionString("Postgres");
 
 if (!string.IsNullOrWhiteSpace(connectionString))
@@ -9,6 +10,13 @@ if (!string.IsNullOrWhiteSpace(connectionString))
 }
 
 var app = builder.Build();
+
+if (importing)
+{
+    Environment.ExitCode = await VehicleImport.RunAsync(app.Services, args[1..]);
+    await app.DisposeAsync();
+    return;
+}
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
@@ -25,8 +33,5 @@ app.MapGet("/health/db", async (HttpContext context, CancellationToken cancellat
         : Results.Json(new { status = "unavailable" }, statusCode: StatusCodes.Status503ServiceUnavailable);
 });
 
+app.MapVehicleEndpoints();
 app.Run();
-
-sealed class SanhOtoDbContext(DbContextOptions<SanhOtoDbContext> options) : DbContext(options)
-{
-}
