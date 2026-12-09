@@ -1,6 +1,16 @@
 # Sảnh Ô tô
 
-Website tiếng Việt để khám phá các mẫu ô tô phổ biến tại Việt Nam. Mốc 0 gồm một trang nền và API kiểm tra chạy trên Windows.
+Website tiếng Việt để khám phá các mẫu ô tô phổ biến tại Việt Nam. Prototype Mốc 1 gồm trang chủ, danh mục, hồ sơ xe và bảng so sánh hai xe. Cả bốn màn hình chạy bằng dữ liệu mẫu trong frontend.
+
+## Chạy prototype Mốc 1 trên Windows
+
+Từ thư mục gốc, chạy ba lệnh sau rồi mở [Sảnh Ô tô](http://127.0.0.1:3000/). Frontend tự phục vụ dữ liệu mẫu, ảnh và phông chữ.
+
+```powershell
+npm.cmd --prefix web ci
+npm.cmd --prefix web run build
+npm.cmd --prefix web run start -- --hostname 127.0.0.1
+```
 
 ## Công cụ
 
@@ -20,7 +30,7 @@ dotnet tool run dotnet-ef --version
 dotnet build SanhOto.slnx -c Release
 ```
 
-## Khởi động local
+## Chạy cả frontend và API kiểm tra của Mốc 0
 
 Mở hai cửa sổ PowerShell tại thư mục gốc. Sau khi build, chạy frontend trong cửa sổ thứ nhất.
 

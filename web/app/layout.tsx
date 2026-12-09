@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import { Header } from "../components/selection";
+import { Mark } from "../components/icons";
 
 export const metadata: Metadata = {
   title: "Sảnh Ô tô",
@@ -10,7 +12,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi">
-      <body>{children}</body>
+      <body>
+        <a className="skip" href="#noi-dung">Đến nội dung chính</a>
+        <Header/>
+        {children}
+        <footer className="frame site-footer"><span className="footer-brand"><Mark/> Sảnh Ô tô</span><span>Dữ liệu mẫu · Ảnh xe minh họa</span></footer>
+      </body>
     </html>
   );
 }

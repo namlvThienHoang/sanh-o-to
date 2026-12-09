@@ -2,6 +2,46 @@
 
 Cập nhật ngày 09/12/2026.
 
+## Mốc 1 · Prototype đã chạy local
+
+Đã hoàn thành bốn màn hình tiếng Việt với bốn hồ sơ mẫu thuộc ba nhóm xe. Frontend đọc dữ liệu trong `web/lib/vehicles.ts` và phục vụ ảnh WebP cùng phông chữ từ `web/public/`. Chi phí dịch vụ chạy prototype là 0 đồng. Khi bắt đầu Mốc 1, nhánh `main` theo dõi `origin/main` và cây làm việc sạch.
+
+### Build và chạy trên Windows
+
+```powershell
+npm.cmd --prefix web run build
+npm.cmd --prefix web run start -- --hostname 127.0.0.1
+```
+
+Build production và kiểm tra TypeScript thành công với phiên bản đã khóa. Trang chủ và bốn hồ sơ được tạo tĩnh. Danh mục và so sánh đọc tham số URL khi mở trang. [Trang chủ local](http://127.0.0.1:3000/) · [Cặp Mazda3 và Mazda CX-5 đã kiểm tra](http://127.0.0.1:3000/so-sanh?a=mazda-3-premium-2025&b=mazda-cx5-signature-2025).
+
+### Kiểm tra thực tế của Mốc 1
+
+Chạy Chrome headless 158.0.8127.108 trên Windows với Playwright. Hai khung nhìn là 1440 × 900 và 390 × 844 CSS px, DPR 1.
+
+| Thao tác | Kết quả quan sát |
+| --- | --- |
+| Tìm “mazda” từ trang chủ bằng bàn phím; chọn lần lượt ba nhóm từ trang chủ | Danh mục giữ từ khóa và trả 2 hồ sơ Mazda. Sedan có 1 kết quả, SUV/Crossover có 2, MPV có 1. Nút trước/sau trên ảnh bìa đổi đúng hồ sơ. |
+| Chọn Mazda3 trong danh mục, mở chi tiết CX-5 rồi thêm xe thứ hai | Lựa chọn còn nguyên khi chuyển trang. Nút mở bảng bị khóa khi mới có một xe và hoạt động khi đủ hai xe. Bảng có liên kết tới từng hồ sơ. |
+| Thử chọn thêm Carnival, bỏ xe bằng thanh lựa chọn và bằng nút trong chi tiết | Có hướng dẫn bỏ một xe đang chọn. Số xe cập nhật và có thể chọn cặp mới. |
+| Tìm từ khóa vô nghiệm; kết hợp từ khóa VF 8 với nhóm SUV rồi chuyển sang Sedan | Hiện đúng số kết quả, trạng thái rỗng và thao tác xóa bộ lọc về cả 4 hồ sơ. |
+| Tải lại trang so sánh; mở cùng URL trong ngữ cảnh trình duyệt mới | Hiện đúng Mazda3 và CX-5 theo thứ tự URL, kể cả khi phiên mới chưa chọn xe. |
+| Mở URL thiếu cả cặp, thiếu một ID, sai ID, trùng hai ID hoặc lặp tham số | Có giải thích và đường về danh mục. |
+| Mở bảng Mazda3–VF 8 | Giá khoảng, giá đơn và hai trạng thái “Chưa có dữ liệu”, “Không áp dụng” hiển thị theo từng tiêu chí. |
+| Dùng Tab, Enter, Space | Đi theo liên kết bỏ qua điều hướng tới ô tìm kiếm, gửi tìm kiếm, chọn xe, mở bảng và chuyển focus đến liên kết hồ sơ đầu cột. |
+| Kiểm tra lần cuối cả bốn loại màn hình | Tất cả ảnh trên các trang đã thử giải mã thành công. Không ghi nhận tài nguyên trả HTTP lỗi, lỗi JavaScript, lỗi/cảnh báo console hoặc tràn ngang toàn trang. |
+
+### Ảnh nghiệm thu
+
+Ảnh toàn trang từ bản production sau tinh chỉnh. Sau lượt xem đầu đã chỉnh ngắt dòng tiêu đề mobile, dùng STIX Two Text với bộ dấu tiếng Việt, tăng chiều cao ảnh trong bảng desktop và căn liên kết hồ sơ mobile theo tên phiên bản hai dòng. Đã build lại, chạy lại luồng và xem lại cả bốn ảnh.
+
+| Màn hình | Desktop | Mobile |
+| --- | --- | --- |
+| Trang chủ | [1440 px](screenshots/moc-1/trang-chu-1440.png) | [390 px](screenshots/moc-1/trang-chu-390.png) |
+| So sánh | [1440 px](screenshots/moc-1/so-sanh-1440.png) | [390 px](screenshots/moc-1/so-sanh-390.png) |
+
+**Còn cần xác minh** trên điện thoại cảm ứng thật, Safari/iOS và bằng trình đọc màn hình. Đánh giá thẩm mỹ portfolio chờ chủ dự án review. Giá, cấu hình và độ khớp của ảnh với phiên bản thương mại chờ mốc dữ liệu thật.
+
 ## Mốc 0 · Đã làm
 
 - Tạo tài liệu gốc về sản phẩm, UI/UX, dữ liệu, kiến trúc và cách chạy trên Windows.
@@ -36,8 +76,8 @@ Cập nhật ngày 09/12/2026.
 ## Chưa xác minh
 
 - Kết nối thành công đến PostgreSQL 18.x. Máy kiểm tra chưa thấy dịch vụ PostgreSQL, lệnh `psql` trong PATH hay tiến trình lắng nghe cổng 5432. Docker CLI có sẵn, engine chưa chạy. Sau khi có PostgreSQL local, cấu hình và gọi lại `/health/db` theo [README](../README.md#kiểm-tra-postgresql-khi-đã-có-máy-chủ-18x).
-- Đo hiệu năng API nghiệp vụ và nghiệm thu mobile chờ các mốc có màn hình, chức năng và dữ liệu tương ứng.
+- Đo hiệu năng API nghiệp vụ chờ mốc có endpoint và dữ liệu đại diện.
 
 ## Mốc kế tiếp
 
-Dựng prototype desktop cho cả bốn màn hình bằng dữ liệu mẫu, ưu tiên trang chủ và bảng so sánh. Schema nghiệp vụ, dữ liệu xe thật và các luồng hoàn chỉnh thuộc các mốc sau.
+Review giao diện prototype từ bản local và ảnh nghiệm thu. Sau khi chốt hướng thiết kế, xác minh danh sách hồ sơ và nguồn hãng cho mốc dữ liệu thật.

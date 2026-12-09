@@ -13,10 +13,16 @@ Thiết kế desktop trước theo phong cách tạp chí ô tô nền sáng, tr
 
 Giữ lựa chọn so sánh khi chuyển giữa danh mục và chi tiết. URL so sánh phải mở lại đúng cặp ngay cả khi người xem truy cập trực tiếp.
 
+## Quyết định trong prototype Mốc 1
+
+Trang chủ đặt ô tìm và ba liên kết nhóm cạnh ảnh bìa trên desktop, xếp trên ảnh ở mobile. Ảnh bìa chuyển thủ công và dẫn đến đúng hồ sơ. Tiêu đề dùng STIX Two Text có tập ký tự tiếng Việt, nhãn giao diện dùng sans-serif hệ thống. Nền ngà, chữ sẫm và điểm nhấn đỏ sẫm được dùng xuyên suốt. Phông được phục vụ local theo [giấy phép SIL Open Font License](../web/public/fonts/OFL.txt).
+
+Danh mục và chi tiết cùng hiển thị thanh lựa chọn, tên xe và nút bỏ từng xe. Bảng so sánh dùng hai cột xe rộng bằng nhau, hàng giá ở đầu và đơn vị ngay cạnh giá trị. Ở 390 px, cả ba cột cùng hiện trong khung nhìn. Vùng bảng cuộn riêng khi bề rộng khả dụng dưới 330 px. [Ảnh và kết quả kiểm tra](PROJECT_STATUS.md#ảnh-nghiệm-thu).
+
 ## Đề xuất
 
-Trên desktop, thử lưới ảnh cho danh mục và bảng so sánh ba cột gồm tiêu chí và hai xe. Trên mobile, thử lưới một cột và vùng cuộn ngang riêng cho bảng, giữ tên xe và nhãn tiêu chí dễ đối chiếu. Kiểm tra độ tương phản, thứ tự bàn phím, nhãn của ô tìm kiếm và vùng bấm.
+Khi bổ sung hồ sơ thật, thử lại bảng với tên mẫu và phiên bản dài hơn bộ mẫu hiện tại.
 
 ## Cần xác minh
 
-Thử ở kích thước desktop và mobile với tên phiên bản dài, khoảng giá và giá trị thiếu. Xác nhận người xem đọc được cả hai giá trị cùng tiêu chí và có thể thêm, bỏ, mở lại cặp xe.
+Khả năng đọc và thao tác trên điện thoại cảm ứng thật. Kết quả trên khung nhìn mobile của Chrome đã ghi trong báo cáo Mốc 1.
